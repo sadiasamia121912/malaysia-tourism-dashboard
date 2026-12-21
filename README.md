@@ -16,7 +16,9 @@ Topic area: **Tourism – tourist arrivals and spending** (Malaysia, arrivals 20
 | Live dashboard (deployed on GitHub Pages) | https://sadiasamia121912.github.io/malaysia-tourism-dashboard/ |
 | GitHub repository (all code, data and report) | https://github.com/sadiasamia121912/malaysia-tourism-dashboard |
 | Interactive dashboard (double-click, works offline) | `dashboard/Malaysia_Tourism_Dashboard.html` |
-| Project report (Word + PDF) | `report/CCS3133_Project_Report.docx`, `report/CCS3133_Project_Report.pdf` |
+| **Final project report (PDF)** | `report/CCS3133_Project_Report_Final.pdf` |
+| LaTeX source of the final report | `report/latex/main.tex` (figures read from `figures/`) |
+| Earlier draft report (Word + PDF) | `report/CCS3133_Project_Report.docx`, `report/CCS3133_Project_Report.pdf` |
 | Raw datasets (5 public files) | `data/raw/` |
 | Cleaned data, data-quality report, EDA tables, test results | `data/processed/` |
 | EDA figures (stage c) | `figures/eda1…eda5*.png` |
@@ -38,6 +40,7 @@ Topic area: **Tourism – tourist arrivals and spending** (Malaysia, arrivals 20
 
 ## Reproduce
 Python 3 with `pandas numpy scipy matplotlib plotly pillow python-docx pypdf`, and Google Chrome (for screenshots, the test and the PDF).
+`src/08_build_final_report.py` writes the LaTeX source and typesets the final PDF; to compile the LaTeX yourself, run `pdflatex main.tex` twice inside `report/latex/` (or upload that folder plus `figures/` to Overleaf).
 ```
 python src/run_all.py
 ```
