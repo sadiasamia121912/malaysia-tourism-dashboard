@@ -74,7 +74,7 @@
 
 \section{Introduction}\label{sec-1}
 
-Tourism is one of Malaysia's largest foreign exchange earners. RM89.4 billion was spent by inbound visitors in 2019, prior to the outbreak of the Covid-19 pandemic. The decisions were consequential and had to be taken swiftly in the years to come, from the closure of the borders in March 2020, through to the inclusion of China and India in the visa-free category on 1 December 2023, to where to promote the Visit Malaysia 2026 campaign and which border gateways need more capacity. There is public information that could help with these decisions, but it is spread across multiple portals, has inconsistent formats and is too big to read as flat tables (one file alone has 118,328 rows).
+Tourism is one of Malaysia's largest foreign exchange earners. RM89.4 billion was spent by inbound visitors in 2019, prior to the outbreak of the COVID-19 pandemic. The decisions were consequential and had to be taken swiftly in the years to come, from the closure of the borders in March 2020, through to the inclusion of China and India in the visa-free category on 1 December 2023, to where to promote the Visit Malaysia 2026 campaign and which border gateways need more capacity. There is public information that could help with these decisions, but it is spread across multiple portals, has inconsistent formats and is too big to read as flat tables (one file alone has 118,328 rows).
 
 In this project we use real and public tourism data, clean and validate it, use exploratory data analysis (EDA) to explore it and create an interactive dashboard so that a planner can answer specific questions within just a few clicks. The topic area is Tourism: tourist arrivals and spending, from four perspectives: origin (source markets), destination (states of entry), time (seasonality) and spending (tourist expenditures).
 
@@ -90,7 +90,7 @@ In this project we use real and public tourism data, clean and validate it, use 
 
 \subsection{Decision questions the dashboard must answer}\label{sec-1.2}
 
-We began with decisions and not data. The six questions that the dashboard was designed to answer, who might ask the questions, and which page should answer the questions are summarized in \hyperref[tab-1]{Table 1}.
+We began with decisions and not data. The six questions that the dashboard was designed to answer, who might ask the questions, and which page should answer the questions are summarised in \hyperref[tab-1]{Table 1}.
 {\small\renewcommand{\arraystretch}{1.18}
 \begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.222\hsize}X>{\raggedright\arraybackslash\hsize=1.741\hsize}X>{\raggedright\arraybackslash\hsize=0.963\hsize}X>{\raggedright\arraybackslash\hsize=1.074\hsize}X@{}}
 \caption{Decision questions, users and the dashboard page that answers them}\label{tab-1}\\
@@ -119,7 +119,7 @@ Arrivals data are monthly (2020-2026) and relate to 226 nationalities and 14 sta
 
 \section{Visualisation Tools and Why They Were Selected}\label{sec-2}
 
-Two tools were used, one for each task. The pre-processing and the EDA as well as the figures presented in this report are done in Python, for the data in pandas (McKinney, 2010), for the statistics in SciPy (Virtanen et al., 2020) and for the static charts in matplotlib (Hunter, 2007). Each step is a script, so anyone can run it, and see what we did. Plotly Dash is built using the open-source JavaScript library, Plotly.js (Plotly Technologies Inc., 2015), which is used to draw the interactive dashboard. The cleaned data and the Plotly.js library are embedded in the single HTML file, so the dashboard does not require installing anything, running a server or paying for a licence – it is available in any browser. This option is compared to the other options in the question paper in \hyperref[tab-2]{Table 2}.
+Two tools were used, one for each task. The pre-processing and the EDA as well as the figures presented in this report are done in Python, for the data in pandas (McKinney, 2010), for the statistics in SciPy (Virtanen et al., 2020) and for the static charts in matplotlib (Hunter, 2007). Each step is a script, so anyone can run it, and see what we did. The interactive dashboard is drawn directly with the open-source JavaScript library Plotly.js (Plotly Technologies Inc., 2015), the library that Plotly Dash is built on. The cleaned data and the Plotly.js library are embedded in the single HTML file, so the dashboard does not require installing anything, running a server or paying for a licence – it is available in any browser. This option is compared to the other options in the question paper in \hyperref[tab-2]{Table 2}.
 {\small\renewcommand{\arraystretch}{1.18}
 \begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.746\hsize}X>{\raggedright\arraybackslash\hsize=1.220\hsize}X>{\raggedright\arraybackslash\hsize=1.220\hsize}X>{\raggedright\arraybackslash\hsize=0.814\hsize}X@{}}
 \caption{This table compares the candidate visualisation technologies for this project.}\label{tab-2}\\
@@ -167,7 +167,7 @@ E & Malaysia tourist arrivals and receipts & Tourism Malaysia (data.gov.my archi
 
 \textbf{Total: 137,169 raw records.} 29 quality checks (\hyperref[sec-4]{Section 4}) were logged after cleaning.
 
-The \hyperref[tab-4]{Table 4} is the data dictionary. The measurements levels were based on Stevens' scheme. The phase of the policy is ordinal; the name of the country, state, and product are nominal. Dates and years are interval (no true zero). All counts and money values are ratio: they do have a true zero and ratios like growth rates make sense for these.
+\hyperref[tab-4]{Table 4} is the data dictionary. The measurement levels were based on Stevens' scheme. The phase of the policy is ordinal; the name of the country, state, and product are nominal. Dates and years are interval (no true zero). All counts and money values are ratio: they do have a true zero and ratios like growth rates make sense for these.
 {\small\renewcommand{\arraystretch}{1.18}
 \begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.369\hsize}X>{\raggedright\arraybackslash\hsize=1.352\hsize}X>{\raggedright\arraybackslash\hsize=1.598\hsize}X>{\raggedright\arraybackslash\hsize=0.902\hsize}X>{\raggedright\arraybackslash\hsize=0.779\hsize}X@{}}
 \caption{Variable descriptions, data types and measurement levels}\label{tab-4}\\
@@ -276,7 +276,7 @@ Annual inbound visitor spending 2000-2019 (RM mn) & 20 & 55,784 & 59,039 & 24,11
 Receipts per tourist 2015-2020 (RM) & 6 & 3,088 & 3,173 & 234 & 2,687 & 3,300 & -0.89 \\
 \end{xltabular}}
 
-Throughout the entire time span, average monthly arrivals amounted to 2.07 million with a coefficient of variation of 72\%. It's understandable, given that the lowest arrivals was 14,282 in May 2020 and record breaking arrivals was 4.08 million in December 2025. With visa-free policies, the monthly average arrivals coefficient of variation is down to 10\%. With regards to nationalities, mean monthly arrivals is 15,912 and median arrivals is 91, revealing extreme skewness.
+Throughout the entire time span, average monthly arrivals amounted to 2.07 million with a coefficient of variation of 72\%. It is understandable, given that the lowest arrivals were 14,282 in May 2020 and record breaking arrivals were 4.08 million in December 2025. With visa-free policies, the monthly average arrivals coefficient of variation is down to 10\%. With regards to nationalities, mean monthly arrivals is 15,912 and median arrivals is 91, revealing extreme skewness.
 
 \subsection{Frequency analysis}\label{sec-5.2}
 \begin{figure}[!htbp]
@@ -285,7 +285,7 @@ Throughout the entire time span, average monthly arrivals amounted to 2.07 milli
 \caption{Frequency of various size classes of nationality-months, and of arrivals by world region, 2025.}\label{fig-1}
 \end{figure}
 
-Of nationality-months in 2025, 13.1\% had no arrivals, and 38.2\% had less than 100. Only 2.7\% had more than 100,000. The 9 nations of ASEAN accounted for 71.7\% of arrivals that year, and the 169 nations in the remainder of the world accounted for 4.4\%. The majority of entries were to two states; 57.9\% to Johor, and 24.3\% to Selangor. Together, these two states accounted for 82.2\% of the entries that year. Terengganu had the lowest total, with 97 entries.
+Of nationality-months in 2025, 13.1\% had no arrivals, and 38.2\% had fewer than 100. Only 2.7\% had more than 100,000. The 9 nations of ASEAN accounted for 71.7\% of arrivals that year, and the 169 nations in the remainder of the world accounted for 4.4\%. The majority of entries were to two states; 57.9\% to Johor, and 24.3\% to Selangor. Together, these two states accounted for 82.2\% of the entries that year. Terengganu had the lowest total, with 97 entries.
 
 \subsection{Histograms and other methods to assess the distribution of the data}\label{sec-5.3}
 \begin{figure}[!htbp]
@@ -312,7 +312,7 @@ From (a), it is seen that each year the median number of arrivals increased, fro
 \caption{(a) Arrivals by market, January 2020 and 2026. (b) Tourists and receipts, 2015 to 2020.}\label{fig-4}
 \end{figure}
 
-Of the 59 markets, 42 had more arrivals in January 2026 than in January 2020. Using a log scale to plot each market's arrivals, each market's size is very similar from one January to the next ($r$ = 0.968). The one exception is Saudi Arabia in the Middle East, whose arrivals in January 2026 were 0.25 times the January 2020 total. From panel (b) it can be seen there is a very high correlation ($r$ = 0.98) between tourists and receipts from 2015 to 2020. Almost all of this correlation is due to the point for 2020. Removing that year reduces the correlation to 0.546 ($p$ = 0.341, $n$ = 5). During 2015 to 2019 tourists didn't increase, but the amount each spent did, so total receipts increased.
+Of the 59 markets, 42 had more arrivals in January 2026 than in January 2020. Using a log scale to plot each market's arrivals, each market's size is very similar from one January to the next ($r$ = 0.968). The one exception is Saudi Arabia in the Middle East, whose arrivals in January 2026 were 0.25 times the January 2020 total. From panel (b) it can be seen there is a very high correlation ($r$ = 0.98) between tourists and receipts from 2015 to 2020. Almost all of this correlation is due to the point for 2020. Removing that year reduces the correlation to 0.546 ($p$ = 0.341, $n$ = 5). During 2015 to 2019 tourists did not increase, but the amount each spent did, so total receipts increased.
 
 \subsection{Correlations}\label{sec-5.6}
 
@@ -323,7 +323,7 @@ Of the 59 markets, 42 had more arrivals in January 2026 than in January 2020. Us
 \caption{Pearson correlations of monthly arrivals from the top 8 markets with the national total, January 2023 through September 2026.}\label{fig-5}
 \end{figure}
 
-Of the markets shown, Singapore ($r$ = 0.94) and China ($r$ = 0.86) vary most in step with the national total, so to all intents and purposes, the national total follows these two markets. Thailand ($r$ = 0.17) and South Korea ($r$ = 0.25) have very different patterns of travel to this country, and so may be of some value in filling in off-peak periods. Singapore, India and the Philippines have very similar patterns of travel, with peaks at the end and beginning of the school year ($r$ = 0.82 to 0.86). Using Spearman's rank correlation, we also looked at whether larger markets had a greater proportion of female travelers. There was very little relationship ($\rho$ = 0.22, $p$ = 0.241, $n$ = 30).
+Of the markets shown, Singapore ($r$ = 0.94) and China ($r$ = 0.86) vary most in step with the national total, so to all intents and purposes, the national total follows these two markets. Thailand ($r$ = 0.17) and South Korea ($r$ = 0.25) have very different patterns of travel to this country, and so may be of some value in filling in off-peak periods. Singapore, India and the Philippines have very similar patterns of travel, with peaks at the end and beginning of the school year ($r$ = 0.82 to 0.86). Using Spearman's rank correlation, we also looked at whether larger markets had a greater proportion of female travellers. There was very little relationship ($\rho$ = 0.22, $p$ = 0.241, $n$ = 30).
 
 \subsection{What the EDA found}\label{sec-5.7}
 \begin{itemize}
@@ -337,10 +337,10 @@ Of the markets shown, Singapore ($r$ = 0.94) and China ($r$ = 0.86) vary most in
 
 \section{Stage (d): Data Visualisation}\label{sec-6}
 
-We generated ten explanatory visualizations (script \texttt{03\_\allowbreak{}visualisations.\allowbreak{}py}), four more than the minimum of six. When we select chart types, we consider how accurately we can read different visual channels: position on a common scale is read most accurately, then length, then angle, then area, and finally color (Cleveland \& McGill, 1984; Munzner, 2014). We also used the same color system throughout, so each world region and spending product is the same color in each chart and in the dashboard. Our selection of each chart type is explained in \hyperref[tab-7]{Table 7}, and our reading of each chart follows the table.
+We generated ten explanatory visualisations (script \texttt{03\_\allowbreak{}visualisations.\allowbreak{}py}), four more than the minimum of six. When we select chart types, we consider how accurately we can read different visual channels: position on a common scale is read most accurately, then length, then angle, then area, and finally colour (Cleveland \& McGill, 1984; Munzner, 2014). We also used the same colour system throughout, so each world region and spending product is the same colour in each chart and in the dashboard. Our selection of each chart type is explained in \hyperref[tab-7]{Table 7}, and our reading of each chart follows the table.
 {\small\renewcommand{\arraystretch}{1.18}
 \begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.200\hsize}X>{\raggedright\arraybackslash\hsize=0.733\hsize}X>{\raggedright\arraybackslash\hsize=0.967\hsize}X>{\raggedright\arraybackslash\hsize=2.100\hsize}X@{}}
-\caption{The ten visualizations and why each chart type was chosen}\label{tab-7}\\
+\caption{The ten visualisations and why each chart type was chosen}\label{tab-7}\\
 \toprule
 \textbf{\#} & \textbf{Chart type} & \textbf{Question} & \textbf{Why this chart type} \\
 \midrule
@@ -357,10 +357,10 @@ V2 & Horizontal bar chart & Which markets are largest? & Accurate length compari
 V3 & Histogram & How are markets distributed by size? & Shows distribution shape, log bins needed because sizes span 7 orders of magnitude. \\
 V4 & Box plot & Variation of calendar month & Combines median, spread and outliers in one view per month, for a fair comparison across the 12 groups. \\
 V5 & Scatter (bubble) plot & Where are big and growing markets? & Relationship between two numeric variables (size, growth) with a third (2025 size) as area; supports portfolio decisions. \\
-V6 & Donut chart & Where do visitors come from? & Part-to-whole with few categories (7 regions); center shows total. Used only when the components add to 100\%. \\
+V6 & Donut chart & Where do visitors come from? & Part-to-whole with few categories (7 regions); centre shows total. Used only when the components add to 100\%. \\
 V7 & Stacked area chart & What do visitors spend on over time? & Shows sum and the share of each product at the same time over 23 years. \\
 V8 & Bar + line (two panels) & Does spending per tourist change? & Totals in bars, ratio in separate line panel, no dual-axis chart that could be misleading. \\
-V9 & Calendar heatmap & When do peaks occur? & Year $\times$ month grid shows seasonality \& closure at a glance; color intensity = volume. \\
+V9 & Calendar heatmap & When do peaks occur? & Year $\times$ month grid shows seasonality \& closure at a glance; colour intensity = volume. \\
 V10 & Matrix heatmap & Which gateway does each market use? & Two categorical dimensions (market $\times$ state) with a percentage in each cell. Row-normalised for comparison. \\
 \end{xltabular}}
 \begin{figure}[!htbp]
@@ -438,7 +438,7 @@ Every market has its own gateway pattern. For Singapore, 94.5\% of arrivals come
 
 You can view the deployed dashboard at \url{https://sadiasamia121912.github.io/malaysia-tourism-dashboard/}. GitHub Pages allows users to access it without the need to sign in or download anything. An offline copy has been provided as well in the submission folder.
 
-The structure of the dashboard is displayed in \hyperref[fig-16]{Figure 16}. It starts from a set of Python files that process the public data files, and finishes with a single HTML file. The dashboard utilizes Plotly.js, so all graphs will recalculate in the user's browser once a user alters any of the dashboard filters.
+The structure of the dashboard is displayed in \hyperref[fig-16]{Figure 16}. It starts from a set of Python files that process the public data files, and finishes with a single HTML file. The dashboard utilises Plotly.js, so all graphs will recalculate in the user's browser once a user alters any of the dashboard filters.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=1.00\linewidth]{architecture.png}
@@ -447,7 +447,7 @@ The structure of the dashboard is displayed in \hyperref[fig-16]{Figure 16}. It 
 
 \subsection{Layout and navigation}\label{sec-7.1}
 
-The dashboard is an analytical, multi-page dashboard (Sarikaya et al., 2019). The layout follows Shneiderman's (1996) design principles and has three sections: an overview, filtering/zooming, and detailed analysis. A dark colored header is located at the top. The data source, page title, and a tabbed navigation system with five pages: 1 Overview, 2 Markets \& Gateways, 3 Seasonality \& Distribution, 4 Tourist Spending and 5 About the Data, are all contained here. The filters are sticky. Users scroll down to review the dashboard. Page 1 starts with the main indicators, and automatically written text based on the selection made. There is a chart of the trend followed by details in two columns. The chart cards are framed with a question, such as ``Which source markets send the most visitors?`' and a hint for user interaction.
+The dashboard is an analytical, multi-page dashboard (Sarikaya et al., 2019). The layout follows Shneiderman's (1996) design principles and has three sections: an overview, filtering/zooming, and detailed analysis. A dark coloured header is located at the top. The data source, page title, and a tabbed navigation system with five pages: 1 Overview, 2 Markets \& Gateways, 3 Seasonality \& Distribution, 4 Tourist Spending and 5 About the Data, are all contained here. The filters are sticky. Users scroll down to review the dashboard. Page 1 starts with the main indicators, and automatically written text based on the selection made. There is a chart of the trend followed by details in two columns. The chart cards are framed with a question, such as ``Which source markets send the most visitors?`' and a hint for user interaction.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.90\linewidth]{dash_overview.png}
@@ -589,7 +589,7 @@ Q6 & Page 1: From = Dec 2023, market = China (then India) & China +40.2\% vs a y
 
 \subsection{Heuristic evaluation against design principles}\label{sec-8.3}
 
-\hyperref[tab-11]{Table 11} examines the design principles. The majority of the principles are fulfilled. There is an exception for both the principles regarding the inability to undo, and the difficulty of differentiating some colors in the category for colorblind users.
+\hyperref[tab-11]{Table 11} examines the design principles. The majority of the principles are fulfilled. There is an exception for both the principles regarding the inability to undo, and the difficulty of differentiating some colours in the category for colour-blind users.
 {\small\renewcommand{\arraystretch}{1.18}
 \begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.800\hsize}X>{\raggedright\arraybackslash\hsize=1.750\hsize}X>{\raggedright\arraybackslash\hsize=0.450\hsize}X@{}}
 \caption{Heuristic evaluation (Shneiderman, 1996; Few, 2006; Heer \& Shneiderman, 2012; Bach et al., 2023)}\label{tab-11}\\
@@ -616,33 +616,33 @@ Accessibility & Text labels with every colour; high-contrast text; but some cate
 
 \subsection{Strengths and limitations}\label{sec-8.4}
 
-\textbf{Strengths:} The data used is authentic, and covers periods up to and including September 2026. The steps of cleaning are transparent and rules based. Cleaning, analyzing and presenting the data of both arrivals and spending, is accomplished in a single tool, without any compromise on interactivity, even in the absence of an active internet connection.
+\textbf{Strengths:} The data used is authentic, and covers periods up to and including September 2026. The steps of cleaning are transparent and rules based. Cleaning, analysing and presenting the data of both arrivals and spending, is accomplished in a single tool, without any compromise on interactivity, even in the absence of an active internet connection.
 
 \textbf{Limitations:} We know some of the things that can be done to improve the tool, but at this time these items have not been included. These weaknesses include:
 \begin{itemize}
-  \item \textbf{The numbers being used.} We know that these immigration numbers are border crossing numbers and do not record how many individual people cross. We also know that there is no field for the purpose of a border crossing. This means that a Singaporean who crosses the border into Johor repeatedly will increase Singapore's numbers. There is no way to differentiate a tourist crossing the border for fun from someone who is crossing the border for work.
+  \item \textbf{The numbers being used.} We know that these immigration numbers are border crossing numbers and do not record how many individual people cross. We also know that there is no field for the purpose of a border crossing. This means that a Singaporean who crosses the border into Johor repeatedly will increase Singapore's numbers. There is no way to differentiate a tourist crossing the border for leisure from someone who is crossing the border for work.
   \item \textbf{How specific the information being provided is.} We know that arrival numbers can be broken down by market and state, but we also know that the spending numbers are only available at a national level, are annual and the published series ends in 2022. As a result, both sides of the dashboard cannot be filtered using the other, and there are no spending numbers available at a market or state level.
   \item \textbf{Entry states do not indicate the destination.} The data only tracks the state of border crossing. Air passengers arriving at KLIA, for instance, are included in the state of Selangor.
   \item \textbf{No causal relationship.} Our findings on the visa-free changes illustrate before-and-after cases and are lacking a control group or statistical tests, making it a correlational study only.
-  \item \textbf{Structure:} the browser loads one file that contains both the application data and the charts. The data is then re-scanned in the browser every time a change is made to the filters. While this setup is great for working with monthly data, it would need to be moved to a server to work with larger datasets, like data at the level of a traveler.
-  \item \textbf{Evaluation:} Functional testing only confirms the results that are shown on the dashboard, it doesn't take into account how easy the dashboard is to navigate. Our team did both the task-based and the heuristic evaluations. Real users, specifically tourism officers, were not used.
+  \item \textbf{Structure:} the browser loads one file that contains both the application data and the charts. The data is then re-scanned in the browser every time a change is made to the filters. While this setup is great for working with monthly data, it would need to be moved to a server to work with larger datasets, like data at the level of a traveller.
+  \item \textbf{Evaluation:} Functional testing only confirms the results that are shown on the dashboard, it does not take into account how easy the dashboard is to navigate. Our team did both the task-based and the heuristic evaluations. Real users, specifically tourism officers, were not used.
 \end{itemize}
 
 \section{Interpretation of Major Findings}\label{sec-9}
 \begin{enumerate}
   \item \textbf{The markets have matured and there is no more room for recovery.} With record highs of 43.15M visitors in 2025, it was up 10.4\% compared to 2024. However, with slowing visitor growth for the months January to September 2026 at a rate of +3.7\%, the Visit Malaysia 2026 strategy should concentrate on new target markets and increasing spending as visitor numbers have basically plateaued.
-  \item \textbf{A major step forward occurred with visa-free travel.} Since Dec 1, 2023, China saw an increase in its citizens' arrivals in Malaysia from 1.66M in 2023 to 3.79M in 2024, with India experiencing a similar travel surge from 0.93M to 1.52M. That month was also when national total visitors exceeded their pre-pandemic levels. While we can't say with 100\% certainty, earlier studies have linked decreased visa restrictions to more travel, and post-pandemic visa waivers to a quicker recovery (Neumayer, 2010; Zheng et al., 2025).
+  \item \textbf{A major step forward occurred with visa-free travel.} Since Dec 1, 2023, China saw an increase in its citizens' arrivals in Malaysia from 1.66M in 2023 to 3.79M in 2024, with India experiencing a similar travel surge from 0.93M to 1.52M. That month was also when national total visitors exceeded their pre-pandemic levels. While we cannot say with 100\% certainty, earlier studies have linked decreased visa restrictions to more travel, and post-pandemic visa waivers to a quicker recovery (Neumayer, 2010; Zheng et al., 2025).
   \item \textbf{Having only one market and only one point of access is dangerous.} With Singapore being the primary origin point, responsible for 48.3\% of arrivals, and 94.5\% of arrivals from Singapore crossing at Johor, a single disruption at the Johor-Singapore Causeway would affect approximately half of all visitors. Having other target countries, such as China, India, or European countries, would help diversify the customer base and lower the risk.
   \item \textbf{Every individual market will have their own specific entry point.} As an example, the airport in Selangor (KLIA) is used to serve the long haul travellers, and East Asian market. On the northern border, land entry is the standard method of transport for entry from Thailand. To get to and from Sarawak there is a border crossing from Brunei, and South Korea from Sabah. The combination of state and market must be used to plan the marketing and the building of infrastructure to support this market-gateway combination.
   \item \textbf{Managing the peaks and troughs of the tourism market is possible.} Most travellers are visiting during December and the middle of the year, while the low season for tourists falls in February and October. A good way to fill up the off season months is by marketing to countries like South Korea and Thailand.
-  \item \textbf{Arrivals don't mean everything.} Spending increased by 23 percent per tourist between 2015 and 2019, yet visitor numbers were flat. In 2022, spending was still 63 percent lower than in 2019. If the spending data was available by market and by month, it would provide a much clearer view for policy decisions.
+  \item \textbf{Arrivals do not mean everything.} Spending increased by 23 percent per tourist between 2015 and 2019, yet visitor numbers were flat. In 2022, spending was still 63 percent lower than in 2019. If the spending data were available by market and by month, it would provide a much clearer view for policy decisions.
 \end{enumerate}
 
 \section{Conclusion}\label{sec-10}
 
-For the project, we did all five stages: Stage A is for dataset collection (of five public datasets). For Stage B, we investigated six kinds of data-quality problems. For Stage C, we had to apply the seven EDA methods and we observed a market that has log-normal data, is highly concentrated, and has a seasonal cycle. For Stage D, we designed ten data visualizations. Finally, in Stage E, we created a dashboard with 13 data visualizations, 10 filters, and an interactivity that passed all of the tests we designed for it.
+For the project, we did all five stages: Stage A is for dataset collection (of five public datasets). For Stage B, we investigated six kinds of data-quality problems. For Stage C, we had to apply the seven EDA methods and we observed a market that has log-normal data, is highly concentrated, and has a seasonal cycle. For Stage D, we designed ten data visualisations. Finally, in Stage E, we created a dashboard with 13 data visualisations, 10 filters, and an interactivity that passed all of the tests we designed for it.
 
-For this part of the project, we created a tourism data dashboard that analyzes 130,000+ records to find real-world tourism solutions such as which tourism market to focus on, what month and location to do it in, and what visitors spend on. For a future update of this project, we would connect the dashboard to the real-time data API of data.gov.my to allow data-driven forecasting of arrivals and real-time tourism spending data for the specific market. Finally, we would incorporate the findings of a formal user study on the tourism officers who would be the main end users of this project.
+For this part of the project, we created a tourism data dashboard that analyses 130,000+ records to find real-world tourism solutions such as which tourism market to focus on, what month and location to do it in, and what visitors spend on. For a future update of this project, we would connect the dashboard to the real-time data API of data.gov.my to allow data-driven forecasting of arrivals and real-time tourism spending data for the specific market. Finally, we would incorporate the findings of a formal user study on the tourism officers who would be the main end users of this project.
 
 \clearpage
 \section*{References}\addcontentsline{toc}{section}{References}
@@ -710,7 +710,7 @@ This report & \texttt{report/\allowbreak{}CCS3133\_\allowbreak{}Project\_\allowb
 \section{Planned User Evaluation (System Usability Scale)}\label{app-B}
 \renewcommand{\thetable}{B\arabic{table}}\setcounter{table}{0}
 
-In our \hyperref[sec-8]{Section 8} evaluation, we provide some initial analysis, but this is only the beginning. Next, we'll ask a small group of 5-10 people (students or staff) to perform tasks Q1-Q6 on the dashboard, and then rate each of the \hyperref[tab-B1]{Table B1} statements on a scale of 1-5 (strongly disagree to strongly agree). The System Usability Scale (SUS) formula uses a score range of 0-100 and a score above 68 is above average. The score formula is 2.5 times the sum of the scores of the odd numbered statements (each statement score minus one) plus the sum of the scores of the even numbered statements (5 minus each statement score) (Brooke, 1996), as in \hyperref[eq-1]{Equation 1}:
+In our \hyperref[sec-8]{Section 8} evaluation, we provide some initial analysis, but this is only the beginning. Next, we will ask a small group of 5-10 people (students or staff) to perform tasks Q1-Q6 on the dashboard, and then rate each of the \hyperref[tab-B1]{Table B1} statements on a scale of 1-5 (strongly disagree to strongly agree). The System Usability Scale (SUS) formula uses a score range of 0-100 and a score above 68 is above average. The score formula is 2.5 times the sum of the scores of the odd numbered statements (each statement score minus one) plus the sum of the scores of the even numbered statements (5 minus each statement score) (Brooke, 1996), as in \hyperref[eq-1]{Equation 1}:
 \begin{equation}
 \mathrm{SUS} = 2.5 \times \Big[\sum_{i \in \{1,3,5,7,9\}} (s_i - 1) \;+\; \sum_{i \in \{2,4,6,8,10\}} (5 - s_i)\Big]
 \label{eq-1}

@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 # Lecturer's question paper - not ours to publish
 CCS3133 Project- QP instruction___P1.pdf
+# Earlier draft report (superseded by report/CCS3133_Project_Report_Final.pdf)
+report/CCS3133_Project_Report.docx
+report/CCS3133_Project_Report.pdf

@@ -41,7 +41,7 @@ add = B.append
 # ============================================================================ 1
 add(("sec", "Introduction", "1"))
 add(("p", "Tourism is one of Malaysia's largest foreign exchange earners. RM89.4 billion was spent by inbound "
-          "visitors in 2019, prior to the outbreak of the Covid-19 pandemic. The decisions were consequential and "
+          "visitors in 2019, prior to the outbreak of the COVID-19 pandemic. The decisions were consequential and "
           "had to be taken swiftly in the years to come, from the closure of the borders in March 2020, through to "
           "the inclusion of China and India in the visa-free category on 1 December 2023, to where to promote the "
           "Visit Malaysia 2026 campaign and which border gateways need more capacity. There is public information "
@@ -68,7 +68,7 @@ add(("ol", [
 ]))
 add(("sub", "Decision questions the dashboard must answer", "1.2"))
 add(("p", "We began with decisions and not data. The six questions that the dashboard was designed to answer, who "
-          "might ask the questions, and which page should answer the questions are summarized in Table 1."))
+          "might ask the questions, and which page should answer the questions are summarised in Table 1."))
 add(("tab", "1", "Decision questions, users and the dashboard page that answers them", [0.6, 4.7, 2.6, 2.9],
      ["#", "Decision questions", "Users", "Dashboard page that answers the questions"], [
          ["Q1", "What has been the recovery and growth of inbound tourism?", "Ministry / Tourism Malaysia", "1 Overview"],
@@ -91,8 +91,8 @@ add(("sec", "Visualisation Tools and Why They Were Selected", "2"))
 add(("p", "Two tools were used, one for each task. The pre-processing and the EDA as well as the figures presented in "
           "this report are done in Python, for the data in pandas (McKinney, 2010), for the statistics in SciPy "
           "(Virtanen et al., 2020) and for the static charts in matplotlib (Hunter, 2007). Each step is a script, so "
-          "anyone can run it, and see what we did. Plotly Dash is built using the open-source JavaScript library, "
-          "Plotly.js (Plotly Technologies Inc., 2015), which is used to draw the interactive dashboard. The cleaned "
+          "anyone can run it, and see what we did. The interactive dashboard is drawn directly with the open-source JavaScript library "
+          "Plotly.js (Plotly Technologies Inc., 2015), the library that Plotly Dash is built on. The cleaned "
           "data and the Plotly.js library are embedded in the single HTML file, so the dashboard does not require "
           "installing anything, running a server or paying for a licence – it is available in any browser. This "
           "option is compared to the other options in the question paper in Table 2."))
@@ -137,7 +137,7 @@ add(("tab", "3", "Source, number of records and number of variables of each data
           "Annual, 2015 – 2020", "13", "4"],
      ]))
 add(("p", "**Total: 137,169 raw records.** 29 quality checks (Section 4) were logged after cleaning."))
-add(("p", "The Table 4 is the data dictionary. The measurements levels were based on Stevens' scheme. The phase of the "
+add(("p", "Table 4 is the data dictionary. The measurement levels were based on Stevens' scheme. The phase of the "
           "policy is ordinal; the name of the country, state, and product are nominal. Dates and years are interval "
           "(no true zero). All counts and money values are ratio: they do have a true zero and ratios like growth "
           "rates make sense for these."))
@@ -254,14 +254,14 @@ add(("tab", "6", "Descriptive statistics of the key variables", [4.4, 0.7, 1.15,
          ["Receipts per tourist 2015-2020 (RM)", "6", "3,088", "3,173", "234", "2,687", "3,300", "-0.89"],
      ]))
 add(("p", "Throughout the entire time span, average monthly arrivals amounted to 2.07 million with a coefficient of "
-          "variation of 72%. It's understandable, given that the lowest arrivals was 14,282 in May 2020 and record "
-          "breaking arrivals was 4.08 million in December 2025. With visa-free policies, the monthly average "
+          "variation of 72%. It is understandable, given that the lowest arrivals were 14,282 in May 2020 and record "
+          "breaking arrivals were 4.08 million in December 2025. With visa-free policies, the monthly average "
           "arrivals coefficient of variation is down to 10%. With regards to nationalities, mean monthly arrivals is "
           "15,912 and median arrivals is 91, revealing extreme skewness."))
 add(("sub", "Frequency analysis", "5.2"))
 add(("fig", "eda1_frequency.png", "1", "Frequency of various size classes of nationality-months, and of arrivals by "
                                        "world region, 2025.", 1.0, None))
-add(("p", "Of nationality-months in 2025, 13.1% had no arrivals, and 38.2% had less than 100. Only 2.7% had more than "
+add(("p", "Of nationality-months in 2025, 13.1% had no arrivals, and 38.2% had fewer than 100. Only 2.7% had more than "
           "100,000. The 9 nations of ASEAN accounted for 71.7% of arrivals that year, and the 169 nations in the "
           "remainder of the world accounted for 4.4%. The majority of entries were to two states; 57.9% to Johor, "
           "and 24.3% to Selangor. Together, these two states accounted for 82.2% of the entries that year. "
@@ -293,7 +293,7 @@ add(("p", "Of the 59 markets, 42 had more arrivals in January 2026 than in Janua
           "exception is Saudi Arabia in the Middle East, whose arrivals in January 2026 were 0.25 times the January "
           "2020 total. From panel (b) it can be seen there is a very high correlation (r = 0.98) between tourists "
           "and receipts from 2015 to 2020. Almost all of this correlation is due to the point for 2020. Removing "
-          "that year reduces the correlation to 0.546 (p = 0.341, n = 5). During 2015 to 2019 tourists didn't "
+          "that year reduces the correlation to 0.546 (p = 0.341, n = 5). During 2015 to 2019 tourists did not "
           "increase, but the amount each spent did, so total receipts increased."))
 add(("sub", "Correlations", "5.6"))
 add(("p", "Figure 5 shows Pearson correlations of monthly arrivals from the top 8 markets with the national total, "
@@ -305,7 +305,7 @@ add(("p", "Of the markets shown, Singapore (r = 0.94) and China (r = 0.86) vary 
           "South Korea (r = 0.25) have very different patterns of travel to this country, and so may be of some "
           "value in filling in off-peak periods. Singapore, India and the Philippines have very similar patterns of "
           "travel, with peaks at the end and beginning of the school year (r = 0.82 to 0.86). Using Spearman's rank "
-          "correlation, we also looked at whether larger markets had a greater proportion of female travelers. There "
+          "correlation, we also looked at whether larger markets had a greater proportion of female travellers. There "
           "was very little relationship (rho = 0.22, p = 0.241, n = 30)."))
 add(("sub", "What the EDA found", "5.7"))
 add(("ul", [
@@ -326,13 +326,13 @@ add(("ul", [
 
 # ============================================================================ 6
 add(("sec", "Stage (d): Data Visualisation", "6"))
-add(("p", "We generated ten explanatory visualizations (script `03_visualisations.py`), four more than the minimum of "
+add(("p", "We generated ten explanatory visualisations (script `03_visualisations.py`), four more than the minimum of "
           "six. When we select chart types, we consider how accurately we can read different visual channels: "
-          "position on a common scale is read most accurately, then length, then angle, then area, and finally color "
-          "(Cleveland & McGill, 1984; Munzner, 2014). We also used the same color system throughout, so each world "
-          "region and spending product is the same color in each chart and in the dashboard. Our selection of each "
+          "position on a common scale is read most accurately, then length, then angle, then area, and finally colour "
+          "(Cleveland & McGill, 1984; Munzner, 2014). We also used the same colour system throughout, so each world "
+          "region and spending product is the same colour in each chart and in the dashboard. Our selection of each "
           "chart type is explained in Table 7, and our reading of each chart follows the table."))
-add(("tab", "7", "The ten visualizations and why each chart type was chosen", [0.6, 2.2, 2.9, 6.3],
+add(("tab", "7", "The ten visualisations and why each chart type was chosen", [0.6, 2.2, 2.9, 6.3],
      ["#", "Chart type", "Question", "Why this chart type"], [
          ["V1", "Line chart", "How did arrivals evolve?", "Time is continuous and ordered; position along a common "
           "y-axis best shows trend, shocks and recovery. Shaded phases and 12-month average add context."],
@@ -345,13 +345,13 @@ add(("tab", "7", "The ten visualizations and why each chart type was chosen", [0
          ["V5", "Scatter (bubble) plot", "Where are big and growing markets?", "Relationship between two numeric "
           "variables (size, growth) with a third (2025 size) as area; supports portfolio decisions."],
          ["V6", "Donut chart", "Where do visitors come from?", "Part-to-whole with few categories (7 regions); "
-          "center shows total. Used only when the components add to 100%."],
+          "centre shows total. Used only when the components add to 100%."],
          ["V7", "Stacked area chart", "What do visitors spend on over time?", "Shows sum and the share of each "
           "product at the same time over 23 years."],
          ["V8", "Bar + line (two panels)", "Does spending per tourist change?", "Totals in bars, ratio in separate "
           "line panel, no dual-axis chart that could be misleading."],
          ["V9", "Calendar heatmap", "When do peaks occur?", "Year x month grid shows seasonality & closure at a "
-          "glance; color intensity = volume."],
+          "glance; colour intensity = volume."],
          ["V10", "Matrix heatmap", "Which gateway does each market use?", "Two categorical dimensions (market x "
           "state) with a percentage in each cell. Row-normalised for comparison."],
      ]))
@@ -415,14 +415,14 @@ add(("sec", "Stage (e): Interactive Dashboard", "7"))
 add(("p", f"You can view the deployed dashboard at {LIVE}. GitHub Pages allows users to access it without the need to "
           "sign in or download anything. An offline copy has been provided as well in the submission folder."))
 add(("p", "The structure of the dashboard is displayed in Figure 16. It starts from a set of Python files that process "
-          "the public data files, and finishes with a single HTML file. The dashboard utilizes Plotly.js, so all "
+          "the public data files, and finishes with a single HTML file. The dashboard utilises Plotly.js, so all "
           "graphs will recalculate in the user's browser once a user alters any of the dashboard filters."))
 add(("fig", "architecture.png", "16", "Dashboard architecture — Data Source -> Pre-processing -> EDA -> Visualisation "
                                       "-> Dashboard -> User", 1.0, None))
 add(("sub", "Layout and navigation", "7.1"))
 add(("p", "The dashboard is an analytical, multi-page dashboard (Sarikaya et al., 2019). The layout follows "
           "Shneiderman's (1996) design principles and has three sections: an overview, filtering/zooming, and "
-          "detailed analysis. A dark colored header is located at the top. The data source, page title, and a tabbed "
+          "detailed analysis. A dark coloured header is located at the top. The data source, page title, and a tabbed "
           "navigation system with five pages: 1 Overview, 2 Markets & Gateways, 3 Seasonality & Distribution, 4 "
           "Tourist Spending and 5 About the Data, are all contained here. The filters are sticky. Users scroll down "
           "to review the dashboard. Page 1 starts with the main indicators, and automatically written text based on "
@@ -537,7 +537,7 @@ add(("tab", "10", "Task-based evaluation of the decision questions", [0.6, 3.6, 
 add(("sub", "Heuristic evaluation against design principles", "8.3"))
 add(("p", "Table 11 examines the design principles. The majority of the principles are fulfilled. There is an "
           "exception for both the principles regarding the inability to undo, and the difficulty of differentiating "
-          "some colors in the category for colorblind users."))
+          "some colours in the category for colour-blind users."))
 add(("tab", "11", "Heuristic evaluation (Shneiderman, 1996; Few, 2006; Heer & Shneiderman, 2012; Bach et al., 2023)",
      [3.2, 7.0, 1.8], ["Principle", "How the dashboard meets it", "Rating"], [
          ["Overview first", "KPI cards, insight sentence and full 2020-2026 trend on page 1", "Met"],
@@ -553,7 +553,7 @@ add(("tab", "11", "Heuristic evaluation (Shneiderman, 1996; Few, 2006; Heer & Sh
      ]))
 add(("sub", "Strengths and limitations", "8.4"))
 add(("p", "**Strengths:** The data used is authentic, and covers periods up to and including September 2026. The steps "
-          "of cleaning are transparent and rules based. Cleaning, analyzing and presenting the data of both arrivals "
+          "of cleaning are transparent and rules based. Cleaning, analysing and presenting the data of both arrivals "
           "and spending, is accomplished in a single tool, without any compromise on interactivity, even in the "
           "absence of an active internet connection."))
 add(("p", "**Limitations:** We know some of the things that can be done to improve the tool, but at this time these "
@@ -562,7 +562,7 @@ add(("ul", [
     "**The numbers being used.** We know that these immigration numbers are border crossing numbers and do not record "
     "how many individual people cross. We also know that there is no field for the purpose of a border crossing. "
     "This means that a Singaporean who crosses the border into Johor repeatedly will increase Singapore's numbers. "
-    "There is no way to differentiate a tourist crossing the border for fun from someone who is crossing the border "
+    "There is no way to differentiate a tourist crossing the border for leisure from someone who is crossing the border "
     "for work.",
     "**How specific the information being provided is.** We know that arrival numbers can be broken down by market "
     "and state, but we also know that the spending numbers are only available at a national level, are annual and "
@@ -575,8 +575,8 @@ add(("ul", [
     "**Structure:** the browser loads one file that contains both the application data and the charts. The data is "
     "then re-scanned in the browser every time a change is made to the filters. While this setup is great for "
     "working with monthly data, it would need to be moved to a server to work with larger datasets, like data at the "
-    "level of a traveler.",
-    "**Evaluation:** Functional testing only confirms the results that are shown on the dashboard, it doesn't take "
+    "level of a traveller.",
+    "**Evaluation:** Functional testing only confirms the results that are shown on the dashboard, it does not take "
     "into account how easy the dashboard is to navigate. Our team did both the task-based and the heuristic "
     "evaluations. Real users, specifically tourism officers, were not used.",
 ]))
@@ -591,7 +591,7 @@ add(("ol", [
     "**A major step forward occurred with visa-free travel.** Since Dec 1, 2023, China saw an increase in its "
     "citizens' arrivals in Malaysia from 1.66M in 2023 to 3.79M in 2024, with India experiencing a similar travel "
     "surge from 0.93M to 1.52M. That month was also when national total visitors exceeded their pre-pandemic levels. "
-    "While we can't say with 100% certainty, earlier studies have linked decreased visa restrictions to more travel, "
+    "While we cannot say with 100% certainty, earlier studies have linked decreased visa restrictions to more travel, "
     "and post-pandemic visa waivers to a quicker recovery (Neumayer, 2010; Zheng et al., 2025).",
     "**Having only one market and only one point of access is dangerous.** With Singapore being the primary origin "
     "point, responsible for 48.3% of arrivals, and 94.5% of arrivals from Singapore crossing at Johor, a single "
@@ -606,8 +606,8 @@ add(("ol", [
     "**Managing the peaks and troughs of the tourism market is possible.** Most travellers are visiting during "
     "December and the middle of the year, while the low season for tourists falls in February and October. A good "
     "way to fill up the off season months is by marketing to countries like South Korea and Thailand.",
-    "**Arrivals don't mean everything.** Spending increased by 23 percent per tourist between 2015 and 2019, yet "
-    "visitor numbers were flat. In 2022, spending was still 63 percent lower than in 2019. If the spending data was "
+    "**Arrivals do not mean everything.** Spending increased by 23 percent per tourist between 2015 and 2019, yet "
+    "visitor numbers were flat. In 2022, spending was still 63 percent lower than in 2019. If the spending data were "
     "available by market and by month, it would provide a much clearer view for policy decisions.",
 ]))
 
@@ -616,9 +616,9 @@ add(("sec", "Conclusion", "10"))
 add(("p", "For the project, we did all five stages: Stage A is for dataset collection (of five public datasets). For "
           "Stage B, we investigated six kinds of data-quality problems. For Stage C, we had to apply the seven EDA "
           "methods and we observed a market that has log-normal data, is highly concentrated, and has a seasonal cycle. "
-          "For Stage D, we designed ten data visualizations. Finally, in Stage E, we created a dashboard with 13 data "
-          "visualizations, 10 filters, and an interactivity that passed all of the tests we designed for it."))
-add(("p", "For this part of the project, we created a tourism data dashboard that analyzes 130,000+ records to find "
+          "For Stage D, we designed ten data visualisations. Finally, in Stage E, we created a dashboard with 13 data "
+          "visualisations, 10 filters, and an interactivity that passed all of the tests we designed for it."))
+add(("p", "For this part of the project, we created a tourism data dashboard that analyses 130,000+ records to find "
           "real-world tourism solutions such as which tourism market to focus on, what month and location to do it "
           "in, and what visitors spend on. For a future update of this project, we would connect the dashboard to "
           "the real-time data API of data.gov.my to allow data-driven forecasting of arrivals and real-time tourism "
@@ -704,7 +704,7 @@ add(("p", "**To reproduce everything:** install Python 3 with pandas, numpy, sci
           "02_eda, 03_visualisations, 04_build_dashboard, 05_screenshots (which needs Google Chrome), "
           "06_test_dashboard, 07_build_report and 08_build_final_report, in that order."))
 add(("app", "Planned User Evaluation (System Usability Scale)", "B"))
-add(("p", "In our Section 8 evaluation, we provide some initial analysis, but this is only the beginning. Next, we'll "
+add(("p", "In our Section 8 evaluation, we provide some initial analysis, but this is only the beginning. Next, we will "
           "ask a small group of 5-10 people (students or staff) to perform tasks Q1-Q6 on the dashboard, and then "
           "rate each of the Table B1 statements on a scale of 1-5 (strongly disagree to strongly agree). The System Usability "
           "Scale (SUS) formula uses a score range of 0-100 and a score above 68 is above average. The score formula "

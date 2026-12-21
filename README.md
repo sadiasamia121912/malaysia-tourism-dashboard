@@ -18,7 +18,6 @@ Topic area: **Tourism – tourist arrivals and spending** (Malaysia, arrivals 20
 | Interactive dashboard (double-click, works offline) | `dashboard/Malaysia_Tourism_Dashboard.html` |
 | **Final project report (PDF)** | `report/CCS3133_Project_Report_Final.pdf` |
 | LaTeX source of the final report | `report/latex/main.tex` (figures read from `figures/`) |
-| Earlier draft report (Word + PDF) | `report/CCS3133_Project_Report.docx`, `report/CCS3133_Project_Report.pdf` |
 | Raw datasets (5 public files) | `data/raw/` |
 | Cleaned data, data-quality report, EDA tables, test results | `data/processed/` |
 | EDA figures (stage c) | `figures/eda1…eda5*.png` |

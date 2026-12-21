@@ -134,7 +134,9 @@ axs[1].hist(logv, bins=np.arange(0, 6.75, 0.25), color=ACCENT, edgecolor="white"
 axs[1].set_xticks(range(7))
 axs[1].set_xticklabels(["1", "10", "100", "1k", "10k", "100k", "1M"])
 axs[1].axvline(logv.median(), color=TEXT, lw=0.8, ls="--")
-axs[1].text(logv.median() + 0.1, axs[1].get_ylim()[1] * 0.88, f"median of\nnon-zero cells\n{10**logv.median():,.0f}", fontsize=6.8)
+axs[1].annotate(f"median of\nnon-zero cells\n{10**logv.median():,.0f}", xy=(logv.median(), axs[1].get_ylim()[1] * 0.80),
+                xytext=(4.1, axs[1].get_ylim()[1] * 0.62), fontsize=6.8,
+                arrowprops=dict(arrowstyle="-", color=TEXT2, lw=0.6))
 axs[1].set_title("(b) log10 transformed")
 axs[1].set_xlabel("Arrivals (log scale)")
 axs[1].text(0.97, 0.92, f"skew = {S['distribution']['log_skew']}", transform=axs[1].transAxes, ha="right", fontsize=7)

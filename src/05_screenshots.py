@@ -55,7 +55,7 @@ steps = [
     ("Data sources", "data.gov.my CSV\n5 raw files\n(arrivals +\nspending)"),
     ("Pre-processing", "6 quality checks\ncleaning, merging\nderived fields\n(pandas)"),
     ("EDA", "statistics,\nfrequencies,\ndistributions,\ncorrelations"),
-    ("Visualisation", "10 static charts\n(matplotlib)\n12 interactive\n(Plotly.js)"),
+    ("Visualisation", "10 static charts\n(matplotlib)\n13 interactive\n(Plotly.js)"),
     ("Dashboard", "1 offline HTML\n5 pages, 10 filters\nclick-to-filter\nCSV export"),
     ("Decision makers", "planners,\npromotion boards,\nstate agencies"),
 ]
