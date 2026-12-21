@@ -1,0 +1,111 @@
+{
+  "raw_shapes": {
+    "A_arrivals_nationality": [
+      18468,
+      5
+    ],
+    "B_arrivals_state_of_entry": [
+      118328,
+      6
+    ],
+    "C_expenditure_visitors": [
+      184,
+      4
+    ],
+    "D_expenditure_tourists": [
+      176,
+      3
+    ],
+    "E_arrivals_receipts": [
+      13,
+      4
+    ]
+  },
+  "A_sex_unrecorded_rows": 287,
+  "A_sex_unrecorded_total": 237223,
+  "A_sex_unrecorded_years": [
+    2026
+  ],
+  "B_sex_unrecorded_rows": 534,
+  "B_sex_unrecorded_total": 237223,
+  "B_sex_unrecorded_years": [
+    2026
+  ],
+  "max_gap_ALL_vs_sum_of_countries": 0,
+  "max_gap_ALL_vs_sum_of_states": 0,
+  "shock_months": [
+    "Feb 2020",
+    "Mar 2020",
+    "Apr 2020",
+    "Dec 2021",
+    "Apr 2022",
+    "May 2022"
+  ],
+  "cell_outliers_iqr": 3358,
+  "cell_iqr_upper_fence": 856.0,
+  "spending_outlier_years": {
+    "2001": 37.7,
+    "2003": -18.0,
+    "2004": 38.9,
+    "2020": -84.7,
+    "2021": -96.6,
+    "2022": 6999.2
+  },
+  "cross_source_2020": {
+    "immigration_arrivals": 6172008,
+    "tm_tourists": 4332722,
+    "tsa_visitor_spend_rm_mn": 13693.7,
+    "tm_receipts_rm_mn": 12711.5
+  },
+  "clean_shapes": {
+    "A": [
+      18306,
+      13
+    ],
+    "B": [
+      118255,
+      12
+    ],
+    "national_total": [
+      81,
+      15
+    ],
+    "spending_by_product": [
+      184,
+      8
+    ],
+    "spending_annual": [
+      23,
+      10
+    ]
+  },
+  "period_arrivals": [
+    "2020-01-01",
+    "2026-09-01"
+  ],
+  "months": 81,
+  "nationalities": 226,
+  "states_of_entry": [
+    "Johor",
+    "Kedah",
+    "Kelantan",
+    "Melaka",
+    "Negeri Sembilan",
+    "Pahang",
+    "Perak",
+    "Perlis",
+    "Pulau Pinang",
+    "Sabah",
+    "Sarawak",
+    "Selangor",
+    "Terengganu",
+    "W.P. Labuan"
+  ],
+  "spending_years": [
+    2000,
+    2022
+  ],
+  "spending_missing_cells_C": 15,
+  "spending_missing_cells_D": 15,
+  "iqr_outlier_months": []
+}

@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malaysia Inbound Tourism Dashboard: Arrivals &amp; Spending</title>
+<style>
+  :root { --surface:#ffffff; --page:#f4f6f9; --border:#e1e4e8; --text:#191919; --text2:#5f6368;
+          --accent:#257de0; --navy:#0e3d7e; --up:#0a7d1f; --down:#c42f30; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--text); font-family:Arial, "Helvetica Neue", Helvetica, sans-serif; font-size:14px; }
+  header { background:var(--navy); color:#fff; padding:14px 28px 0; }
+  header h1 { margin:0; font-size:21px; letter-spacing:.2px; }
+  header p { margin:3px 0 10px; font-size:12.5px; color:#cce3fd; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; }
+  nav button { font:inherit; font-size:13.5px; color:#cce3fd; background:transparent; border:0; padding:9px 16px 10px;
+               border-radius:8px 8px 0 0; cursor:pointer; }
+  nav button:hover { color:#fff; background:rgba(255,255,255,.08); }
+  nav button[aria-selected="true"] { background:var(--page); color:var(--navy); font-weight:bold; }
+  .filters { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; background:var(--surface);
+             padding:10px 28px; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:5; }
+  .filters[hidden] { display:none; }
+  .filters label { display:flex; flex-direction:column; font-size:10.5px; color:var(--text2); text-transform:uppercase; letter-spacing:.5px; gap:4px; }
+  .filters select { font:inherit; font-size:13.5px; padding:5px 8px; border:1px solid #c9ccd1; border-radius:6px; background:#fff; color:var(--text); min-width:120px; }
+  .filters button { font:inherit; font-size:13px; padding:6px 12px; border-radius:6px; border:1px solid #c9ccd1; background:#fff; cursor:pointer; }
+  .filters button:hover { background:#eef5fd; }
+  .checks { display:flex; flex-wrap:wrap; gap:4px 10px; max-width:720px; text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--text); }
+  .checks label { flex-direction:row; align-items:center; gap:4px; font-size:12.5px; text-transform:none; letter-spacing:0; color:var(--text); }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:2px; }
+  .chip { font-size:12px; color:var(--text2); margin-left:auto; align-self:center; max-width:360px; text-align:right; }
+  main { padding:16px 28px 10px; }
+  .tab[hidden] { display:none; }
+  .kpis { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; margin-bottom:14px; }
+  .kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:11px 15px; }
+  .kpi .lab { font-size:12px; color:var(--text2); }
+  .kpi .val { font-size:25px; font-weight:bold; margin-top:3px; }
+  .kpi .sub { font-size:11.5px; color:var(--text2); margin-top:2px; }
+  .insight { background:#eef5fd; border:1px solid #cce3fd; border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:13.5px; line-height:1.45; }
+  .insight b { color:var(--navy); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:11px 14px 4px; min-width:0; }
+  .card.wide { grid-column:1 / -1; }
+  .card h2 { font-size:15px; margin:0; }
+  .card .hint { font-size:12px; color:var(--text2); margin:2px 0 0; }
+  .plot { width:100%; height:300px; }
+  .plot.tall { height:340px; }
+  .about { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:6px 22px 14px; line-height:1.5; max-width:1100px; }
+  .about h2 { font-size:16px; color:var(--navy); margin:16px 0 4px; }
+  .about table { border-collapse:collapse; font-size:13px; width:100%; }
+  .about td, .about th { border:1px solid var(--border); padding:4px 8px; text-align:left; vertical-align:top; }
+  .about th { background:#eef5fd; }
+  footer { font-size:11.5px; color:var(--text2); padding:4px 28px 22px; }
+  .up { color:var(--up); } .down { color:var(--down); }
+  @media (max-width:1050px) { .grid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2, 1fr); } }
+</style>
+<script>/*__PLOTLY__*/</script>
+</head>
+<body>
+<header>
+  <h1>Malaysia Inbound Tourism Dashboard: Arrivals &amp; Spending</h1>
+  <p>Foreign arrivals by nationality, sex and state of entry (Jan 2020 – Sep 2026) · Inbound tourism spending by product (2000 – 2022) · Sources: data.gov.my, DOSM, Tourism Malaysia</p>
+  <nav role="tablist" aria-label="Dashboard pages">
+    <button role="tab" data-tab="overview" aria-selected="true">1 · Overview</button>
+    <button role="tab" data-tab="markets" aria-selected="false">2 · Markets &amp; Gateways</button>
+    <button role="tab" data-tab="season" aria-selected="false">3 · Seasonality &amp; Distribution</button>
+    <button role="tab" data-tab="spending" aria-selected="false">4 · Tourist Spending</button>
+    <button role="tab" data-tab="about" aria-selected="false">5 · About the Data</button>
+  </nav>
+</header>
+
+<!-- filters for the arrivals pages (1-3) -->
+<div class="filters" id="arrFilters" role="group" aria-label="Arrivals filters">
+  <label>From <select id="fFrom"></select></label>
+  <label>To <select id="fTo"></select></label>
+  <label>Region <select id="fRegion"></select></label>
+  <label>Source market <select id="fMarket"></select></label>
+  <label>Gateway state <select id="fState"></select></label>
+  <label>Visitor sex <select id="fSex"><option value="all">All visitors</option><option value="female">Female</option><option value="male">Male</option></select></label>
+  <button id="reset" type="button">Reset</button>
+  <button id="dl" type="button" title="Download the monthly figures behind the current selection">Download CSV</button>
+  <span class="chip" id="selInfo"></span>
+</div>
+
+<!-- filters for the spending page (4) -->
+<div class="filters" id="spFilters" role="group" aria-label="Spending filters" hidden>
+  <label>From year <select id="sFrom"></select></label>
+  <label>To year <select id="sTo"></select></label>
+  <label>Show as <select id="sMode"><option value="rm">RM billion</option><option value="pct">% share of the year</option></select></label>
+  <label>Products <span class="checks" id="sProducts"></span></label>
+  <button id="sReset" type="button">Reset</button>
+</div>
+
+<main>
+  <!-- ======================= 1 OVERVIEW -->
+  <section class="tab" id="tab-overview" role="tabpanel">
+    <section class="kpis" aria-label="Key indicators">
+      <div class="kpi"><div class="lab">Foreign arrivals</div><div class="val" id="kTotal">–</div><div class="sub" id="kTotalSub"></div></div>
+      <div class="kpi"><div class="lab">Change vs a year earlier</div><div class="val" id="kChange">–</div><div class="sub" id="kChangeSub"></div></div>
+      <div class="kpi"><div class="lab">Monthly average</div><div class="val" id="kAvg">–</div><div class="sub" id="kAvgSub"></div></div>
+      <div class="kpi"><div class="lab">Female share</div><div class="val" id="kFem">–</div><div class="sub" id="kFemSub">of visitors with sex recorded</div></div>
+      <div class="kpi"><div class="lab">Largest market · gateway</div><div class="val" id="kTop" style="font-size:19px">–</div><div class="sub" id="kTopSub"></div></div>
+    </section>
+    <div class="insight" id="insight" aria-live="polite"></div>
+    <section class="grid">
+      <div class="card wide">
+        <h2>How have monthly foreign arrivals changed?</h2>
+        <p class="hint">Dashed lines mark policy events. Hover for exact values · drag across the chart to set the date filter · double-click to zoom out.</p>
+        <div id="pTrend" class="plot"></div>
+      </div>
+      <div class="card">
+        <h2>Which source markets send the most visitors?</h2>
+        <p class="hint">Top 10 markets (#rank), coloured by world region; a selected market is highlighted in its rank. Click a bar to filter.</p>
+        <div id="pMarkets" class="plot tall"></div>
+      </div>
+      <div class="card">
+        <h2>Which world regions do visitors come from?</h2>
+        <p class="hint">Share of arrivals in the selection. Click a slice to filter by region.</p>
+        <div id="pRegion" class="plot tall"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ======================= 2 MARKETS & GATEWAYS -->
+  <section class="tab" id="tab-markets" role="tabpanel" hidden>
+    <section class="grid">
+      <div class="card">
+        <h2>Through which states do visitors enter?</h2>
+        <p class="hint">State of the border crossing (not necessarily the destination). Click a bar to filter.</p>
+        <div id="pStates" class="plot tall"></div>
+      </div>
+      <div class="card">
+        <h2>Which gateways does each top market use?</h2>
+        <p class="hint">Flows from the 6 largest markets in the selection to their states of entry.</p>
+        <div id="pSankey" class="plot tall"></div>
+      </div>
+      <div class="card wide">
+        <h2>Which markets are growing, and how big are they?</h2>
+        <p class="hint">Each bubble is a market (≥ 5,000 arrivals in the selection). Growth compares the selection with the same months one year earlier (year-on-year, so seasonality cancels out). Click a bubble to filter.</p>
+        <div id="pGrowth" class="plot tall"></div>
+      </div>
+      <div class="card wide">
+        <h2>Is the visitor mix gender-balanced?</h2>
+        <p class="hint">Female share of visitors whose sex was recorded; the 50% line marks balance. (Ignores the visitor-sex filter.)</p>
+        <div id="pFem" class="plot" style="height:230px"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ======================= 3 SEASONALITY & DISTRIBUTION -->
+  <section class="tab" id="tab-season" role="tabpanel" hidden>
+    <section class="grid">
+      <div class="card wide">
+        <h2>When in the year do visitors arrive?</h2>
+        <p class="hint">Calendar heatmap of the selection (darker = more arrivals). Reveals festive peaks and the 2020–21 closure.</p>
+        <div id="pHeat" class="plot" style="height:290px"></div>
+      </div>
+      <div class="card">
+        <h2>How much does each calendar month vary?</h2>
+        <p class="hint">Box plot of monthly arrivals by calendar month across the selected years (dots = individual years).</p>
+        <div id="pBox" class="plot tall"></div>
+      </div>
+      <div class="card">
+        <h2>How concentrated is demand across nationalities?</h2>
+        <p class="hint">Histogram of total arrivals per nationality in the selection (log scale): many tiny markets, a few huge ones.</p>
+        <div id="pHist" class="plot tall"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ======================= 4 SPENDING -->
+  <section class="tab" id="tab-spending" role="tabpanel" hidden>
+    <section class="kpis" aria-label="Spending indicators">
+      <div class="kpi"><div class="lab">Visitor spending in range</div><div class="val" id="sTotal">–</div><div class="sub" id="sTotalSub"></div></div>
+      <div class="kpi"><div class="lab">Spending in last year of range</div><div class="val" id="sLast">–</div><div class="sub" id="sLastSub"></div></div>
+      <div class="kpi"><div class="lab">Average annual growth</div><div class="val" id="sCagr">–</div><div class="sub" id="sCagrSub"></div></div>
+      <div class="kpi"><div class="lab">Largest product</div><div class="val" id="sTop" style="font-size:19px">–</div><div class="sub" id="sTopSub"></div></div>
+      <div class="kpi"><div class="lab">Receipts per tourist</div><div class="val" id="sPer">–</div><div class="sub" id="sPerSub"></div></div>
+    </section>
+    <div class="insight" id="sInsight"></div>
+    <section class="grid">
+      <div class="card wide">
+        <h2>What do inbound visitors spend on, year by year?</h2>
+        <p class="hint">Stacked by tourism product (UN Tourism Satellite Account). 2022 is preliminary. Click a legend item to hide it.</p>
+        <div id="pSpendArea" class="plot"></div>
+      </div>
+      <div class="card">
+        <h2>Spending mix in the last year of the range</h2>
+        <p class="hint">Share of visitor spending by product.</p>
+        <div id="pSpendDonut" class="plot tall"></div>
+      </div>
+      <div class="card">
+        <h2>Do more tourists mean more receipts?</h2>
+        <p class="hint">Tourism Malaysia arrivals vs receipts, 2015–2020 (bars = receipts, line = receipts per tourist).</p>
+        <div id="pReceipts" class="plot tall"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ======================= 5 ABOUT -->
+  <section class="tab" id="tab-about" role="tabpanel" hidden>
+    <div class="about">
+      <h2>Purpose</h2>
+      <p>This dashboard helps tourism planners, promotion agencies and state governments decide <b>which source markets to target, when, and through which gateway</b>, and how much visitors spend. Start on page 1, narrow the view with the filters, then drill into markets, seasonality and spending.</p>
+      <h2>How to use</h2>
+      <ul>
+        <li><b>Filters</b> (From/To, Region, Source market, Gateway state, Visitor sex) apply to pages 1–3. Page 4 has its own year-range, product and unit filters.</li>
+        <li><b>Click</b> a market bar, region slice, state bar or growth bubble to filter. <b>Drag</b> across the trend chart to set the date range. <b>Reset</b> restores everything.</li>
+        <li><b>Download CSV</b> exports the monthly numbers behind the current selection.</li>
+        <li>A selection can be bookmarked: the address bar keeps it, e.g. <code>#tab=markets&amp;from=2023-12&amp;market=CHN</code>.</li>
+      </ul>
+      <h2>Data sources</h2>
+      <table>
+        <tr><th>Dataset</th><th>Publisher</th><th>Coverage</th><th>Used for</th></tr>
+        <tr><td>Monthly arrivals by nationality &amp; sex; by state of entry</td><td>Immigration Dept. via data.gov.my / OpenDOSM (CC BY 4.0)</td><td>Jan 2020 – Sep 2026, 226 nationalities, 14 states</td><td>Pages 1–3</td></tr>
+        <tr><td>Inbound tourism expenditure of visitors by products</td><td>DOSM, Tourism Satellite Account (data.gov.my archive)</td><td>2000 – 2022 (2022 preliminary), 8 products</td><td>Page 4</td></tr>
+        <tr><td>Malaysia tourist arrivals and receipts</td><td>Tourism Malaysia (data.gov.my archive)</td><td>2015 – 2020</td><td>Page 4</td></tr>
+      </table>
+      <h2>Notes and caveats</h2>
+      <ul>
+        <li><b>State of entry</b> is where the visitor crossed the border, not necessarily where they stayed.</li>
+        <li>Immigration arrivals count every foreign entry (including same-day visitors); Tourism Malaysia counts tourists. The two are not mixed in one ratio.</li>
+        <li><b>Change</b> figures are year-on-year: the selected months compared with the same months one year earlier.</li>
+        <li>Female share uses only visitors whose sex was recorded (sex was not recorded for about 237,000 arrivals in 2026).</li>
+        <li>Spending is in current RM (not adjusted for inflation). Automotive fuel was not measured before 2015.</li>
+        <li>The obsolete code ZAR (Zaire) was merged into COD (DR Congo) during cleaning.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  CCS3133 Information Visualisation project by Sadia Afrin Samia (AIU24102090), Mahian Ibne Ferdous (AIU24102056) and Khandakar Jahanjeb Faheem (AIU24102353).<br>
+  Built with Python (pandas) for preprocessing and Plotly.js for interactive charts · single offline HTML file.
+</footer>
+
+<script>
+const D = /*__DATA__*/null;
+const CAT = ["#257de0","#f47230","#00a37a","#e0a000","#d1589a","#008a17","#6a4ce2","#c43c3d"];
+const GREY = "#b3b3b3";
+const REGION_COL = {"ASEAN":CAT[0], "East Asia":CAT[1], "South Asia":CAT[4], "Middle East & N. Africa":CAT[3],
+                    "Europe & rest of world":CAT[6], "Oceania":CAT[2], "Americas":CAT[5], "Unknown":GREY};
+const PRODUCT_COL = {"Shopping (tourism goods)":CAT[0], "Accommodation":CAT[1], "Food & beverage":CAT[2], "Passenger transport":CAT[3],
+                     "Travel agencies":CAT[4], "Culture, sport & recreation":CAT[5], "Other tourism services":CAT[6], "Automotive fuel":GREY};
+const EVENTS = [["2020-03","Border closure"],["2022-04","Reopening"],["2023-12","Visa-free CN/IN"],
+                ["2025-07","CN–MY mutual exemption"],["2026-01","Visit Malaysia 2026"]];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const CFG = {displaylogo:false, responsive:true, modeBarButtonsToRemove:["lasso2d","select2d","autoScale2d"]};
+const BASE = {font:{family:"Arial, sans-serif", size:12, color:"#191919"}, paper_bgcolor:"#fff", plot_bgcolor:"#fff",
+              margin:{l:60,r:20,t:10,b:40}, hoverlabel:{bgcolor:"#fff", bordercolor:"#c9ccd1", font:{color:"#191919"}}};
+const AX = {gridcolor:"#ececec", linecolor:"#bdbdbd", zeroline:false, tickfont:{color:"#5f6368"}};
+const NOGRID = "rgba(0,0,0,0)";
+
+const $ = id => document.getElementById(id);
+const fmt = n => { const a = Math.abs(n); return a >= 1e6 ? (n/1e6).toFixed(2)+"M" : a >= 1e3 ? (n/1e3).toFixed(1)+"k" : String(Math.round(n)); };
+const label = m => { const [y, mm] = m.split("-"); return MONTHS[+mm-1] + " " + y; };
+const pct = (a, b) => (a / b * 100);
+const colourOf = ci => REGION_COL[D.countries[ci].region] || GREY;
+let TAB = "overview";
+
+// ===================================================================== controls (arrivals)
+D.months.forEach((m, i) => { $("fFrom").add(new Option(label(m), i)); $("fTo").add(new Option(label(m), i)); });
+$("fRegion").add(new Option("All regions", "All"));
+D.regions.filter(r => r !== "Unknown").forEach(r => $("fRegion").add(new Option(r, r)));
+function fillMarkets() {
+  const reg = $("fRegion").value, keep = $("fMarket").value;
+  $("fMarket").innerHTML = "";
+  $("fMarket").add(new Option("All markets", "All"));
+  D.countries.map((c, i) => [c, i]).filter(([c]) => reg === "All" || c.region === reg)
+    .forEach(([c, i]) => $("fMarket").add(new Option(c.name, i)));
+  $("fMarket").value = [...$("fMarket").options].some(o => o.value === keep) ? keep : "All";
+}
+$("fState").add(new Option("All states", "All"));
+D.states.forEach((s, i) => $("fState").add(new Option(s, i)));
+function setDefaults() {
+  $("fFrom").value = D.months.indexOf("2024-01"); $("fTo").value = D.months.length - 1;
+  $("fRegion").value = "All"; fillMarkets(); $("fMarket").value = "All"; $("fState").value = "All"; $("fSex").value = "all";
+}
+
+// ===================================================================== controls (spending)
+D.spend.years.forEach(y => { $("sFrom").add(new Option(y, y)); $("sTo").add(new Option(y, y)); });
+D.spend.products.forEach((p, i) => {
+  const l = document.createElement("label");
+  l.innerHTML = '<input type="checkbox" checked data-p="' + i + '"><span class="sw" style="background:' + PRODUCT_COL[p] + '"></span>' + p;
+  $("sProducts").appendChild(l);
+});
+function setSpendDefaults() {
+  $("sFrom").value = D.spend.years[0]; $("sTo").value = D.spend.years[D.spend.years.length - 1]; $("sMode").value = "rm";
+  document.querySelectorAll("#sProducts input").forEach(cb => cb.checked = true);
+}
+
+// ===================================================================== URL hash (bookmarkable state)
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("from") && D.months.includes(h.get("from"))) $("fFrom").value = D.months.indexOf(h.get("from"));
+  if (h.get("to") && D.months.includes(h.get("to"))) $("fTo").value = D.months.indexOf(h.get("to"));
+  if (h.get("region")) { $("fRegion").value = h.get("region"); fillMarkets(); }
+  if (h.get("market")) { const k = D.countries.findIndex(c => c.code === h.get("market")); if (k >= 0) { $("fRegion").value = "All"; fillMarkets(); $("fMarket").value = k; } }
+  if (h.get("state") && D.states.includes(h.get("state"))) $("fState").value = D.states.indexOf(h.get("state"));
+  if (h.get("sex")) $("fSex").value = h.get("sex");
+  if (h.get("sfrom")) $("sFrom").value = h.get("sfrom");
+  if (h.get("sto")) $("sTo").value = h.get("sto");
+  if (h.get("smode")) $("sMode").value = h.get("smode");
+  if (h.get("tab")) TAB = h.get("tab");
+}
+function writeHash() {
+  const s = selection(), h = new URLSearchParams();
+  h.set("tab", TAB);
+  if (TAB === "spending") { h.set("sfrom", $("sFrom").value); h.set("sto", $("sTo").value); if ($("sMode").value !== "rm") h.set("smode", $("sMode").value); }
+  else if (TAB !== "about") {
+    h.set("from", D.months[s.a]); h.set("to", D.months[s.b]);
+    if (s.reg !== "All") h.set("region", s.reg);
+    if (s.mk !== "All") h.set("market", D.countries[+s.mk].code);
+    if (s.st !== "All") h.set("state", D.states[+s.st]);
+    if (s.sex !== "all") h.set("sex", s.sex);
+  }
+  history.replaceState(null, "", "#" + h.toString());
+}
+
+// ===================================================================== aggregation (arrivals)
+function selection() {
+  let a = +$("fFrom").value, b = +$("fTo").value;
+  if (a > b) [a, b] = [b, a];
+  return {a, b, reg:$("fRegion").value, mk:$("fMarket").value, st:$("fState").value, sex:$("fSex").value};
+}
+// row = [month, country, state, arrivals, male, female]
+const VAL = {all:3, male:4, female:5};
+function aggregate(s) {
+  const nM = D.months.length, vi = VAL[s.sex];
+  const monthly = new Array(nM).fill(0), mMale = new Array(nM).fill(0), mFem = new Array(nM).fill(0);
+  const byC = new Map(), byCall = new Map(), byCprev = new Map(), byS = new Map(), flow = new Map(), byR = new Map();
+  const n = s.b - s.a + 1, pa = s.a - 12;   // year-on-year comparison window: same months, 12 months earlier
+  for (const r of D.rows) {
+    const c = D.countries[r[1]];
+    // ranking of all markets (ignores the market filter) so a selected market can be shown in context
+    if (r[0] >= s.a && r[0] <= s.b && (s.reg === "All" || c.region === s.reg) && (s.st === "All" || r[2] === +s.st))
+      byCall.set(r[1], (byCall.get(r[1]) || 0) + r[vi]);
+    if (s.mk !== "All" && r[1] !== +s.mk) continue;
+    if (s.reg !== "All" && c.region !== s.reg) continue;
+    if (s.st !== "All" && r[2] !== +s.st) continue;
+    const v = r[vi];
+    monthly[r[0]] += v; mMale[r[0]] += r[4]; mFem[r[0]] += r[5];
+    if (pa >= 0 && r[0] >= pa && r[0] <= s.b - 12) byCprev.set(r[1], (byCprev.get(r[1]) || 0) + v);
+    if (r[0] < s.a || r[0] > s.b) continue;
+    byC.set(r[1], (byC.get(r[1]) || 0) + v);
+    byS.set(r[2], (byS.get(r[2]) || 0) + v);
+    byR.set(c.region, (byR.get(c.region) || 0) + v);
+    const k = r[1] + "|" + r[2]; flow.set(k, (flow.get(k) || 0) + v);
+  }
+  const sum = (arr, x, y) => arr.slice(x, y + 1).reduce((p, q) => p + q, 0);
+  return {monthly, mMale, mFem, byC, byCall, byCprev, byS, byR, flow, n, pa,
+          total: sum(monthly, s.a, s.b), prev: pa >= 0 ? sum(monthly, pa, s.b - 12) : null,
+          fem: sum(mFem, s.a, s.b), mal: sum(mMale, s.a, s.b)};
+}
+
+// ===================================================================== page 1
+function renderOverview(s, g) {
+  const topC = [...g.byC.entries()].sort((x, y) => y[1] - x[1]);
+  const topS = [...g.byS.entries()].sort((x, y) => y[1] - x[1]);
+  $("kTotal").textContent = fmt(g.total);
+  $("kTotalSub").textContent = label(D.months[s.a]) + " – " + label(D.months[s.b]) + " (" + g.n + " months)";
+  let ch = null;
+  if (g.prev && g.prev > 0) {
+    ch = (g.total / g.prev - 1) * 100;
+    $("kChange").innerHTML = '<span class="' + (ch >= 0 ? "up" : "down") + '">' + (ch >= 0 ? "▲ +" : "▼ ") + ch.toFixed(1) + "%</span>";
+    $("kChangeSub").textContent = "vs " + label(D.months[g.pa]) + " – " + label(D.months[s.b - 12]);
+  } else { $("kChange").textContent = "n/a"; $("kChangeSub").textContent = "needs data 12 months before the start"; }
+  const inRange = g.monthly.slice(s.a, s.b + 1), pk = Math.max(...inRange);
+  $("kAvg").textContent = fmt(g.total / g.n);
+  $("kAvgSub").textContent = "peak " + fmt(pk) + " in " + label(D.months[s.a + inRange.indexOf(pk)]);
+  if (s.sex !== "all") { $("kFem").textContent = "–"; $("kFemSub").textContent = "not shown while the sex filter is on"; }
+  else { $("kFem").textContent = (g.fem + g.mal) ? pct(g.fem, g.fem + g.mal).toFixed(1) + "%" : "–"; $("kFemSub").textContent = "of visitors with sex recorded"; }
+  $("kTop").textContent = topC.length ? D.countries[topC[0][0]].name + " · " + D.states[topS[0][0]] : "–";
+  $("kTopSub").textContent = topC.length ? pct(topC[0][1], g.total).toFixed(1) + "% of arrivals · " + pct(topS[0][1], g.total).toFixed(1) + "% of entries" : "";
+
+  // insight sentence
+  const who = s.mk !== "All" ? D.countries[+s.mk].name + " visitors" : s.reg !== "All" ? "visitors from " + s.reg : "foreign visitors";
+  const via = s.st !== "All" ? " entering via " + D.states[+s.st] : "";
+  const sx = s.sex !== "all" ? " (" + s.sex + " only)" : "";
+  let txt = "<b>" + label(D.months[s.a]) + " – " + label(D.months[s.b]) + ":</b> " + fmtFull(g.total) + " " + who + via + sx + " arrived";
+  if (ch !== null) txt += ", <b class='" + (ch >= 0 ? "up" : "down") + "'>" + (ch >= 0 ? "+" : "") + ch.toFixed(1) + "%</b> on the same months a year earlier";
+  txt += ".";
+  if (topS.length) txt += " Main gateway: <b>" + D.states[topS[0][0]] + "</b> (" + pct(topS[0][1], g.total).toFixed(0) + "% of entries).";
+  if (s.mk === "All" && topC.length > 1) txt += " Top market: <b>" + D.countries[topC[0][0]].name + "</b> (" + pct(topC[0][1], g.total).toFixed(0) + "%); the top 5 markets supply " + pct(topC.slice(0, 5).reduce((p, q) => p + q[1], 0), g.total).toFixed(0) + "% of arrivals.";
+  // average per calendar month, so months that occur more often in the period are not favoured
+  const mm = new Array(12).fill(0), mc = new Array(12).fill(0);
+  inRange.forEach((v, i) => { const k = +D.months[s.a + i].slice(5) - 1; mm[k] += v; mc[k] += 1; });
+  const avgM = mm.map((v, k) => mc[k] ? v / mc[k] : 0);
+  if (g.n >= 12) txt += " Busiest calendar month (average): <b>" + MONTHS[avgM.indexOf(Math.max(...avgM))] + "</b>.";
+  $("insight").innerHTML = txt;
+
+  // trend
+  const xs = D.months.map(m => m + "-01");
+  const inSel = g.monthly.map((v, i) => (i >= s.a && i <= s.b) ? v : null);
+  const shapes = EVENTS.map(e => ({type:"line", x0:e[0] + "-01", x1:e[0] + "-01", yref:"paper", y0:0, y1:1, line:{color:"#999", width:1, dash:"dash"}}));
+  shapes.push({type:"rect", xref:"x", yref:"paper", x0:xs[s.a], x1:xs[s.b], y0:0, y1:1, fillcolor:"rgba(37,125,224,0.06)", line:{width:0}, layer:"below"});
+  const ann = EVENTS.map((e, i) => ({x:e[0] + "-01", yref:"paper", y:1 - (i % 2) * 0.09, text:e[1], showarrow:false, xanchor:"left",
+                                     font:{size:10, color:"#5f6368"}, bgcolor:"rgba(255,255,255,.85)"}));
+  Plotly.react("pTrend", [
+    {x:xs, y:g.monthly, type:"scatter", mode:"lines", line:{color:"#c9ccd1", width:1.5}, name:"Outside selection", hoverinfo:"skip"},
+    {x:xs, y:inSel, type:"scatter", mode:"lines+markers", marker:{size:4}, line:{color:CAT[0], width:2.5}, name:"Arrivals",
+     hovertemplate:"%{x|%b %Y}<br><b>%{y:,}</b> arrivals<extra></extra>"}],
+    {...BASE, showlegend:false, shapes, annotations:ann, hovermode:"x unified", dragmode:"zoom",
+     xaxis:{...AX, type:"date", title:{text:"Month", font:{color:"#5f6368", size:11}}},
+     yaxis:{...AX, title:{text:"Arrivals per month", font:{color:"#5f6368", size:11}}, tickformat:".2s", rangemode:"tozero", range:[0, Math.max(...g.monthly) * 1.28 || 1]}}, CFG);
+
+  // top markets: with a market selected, show its rank among all markets (others greyed)
+  const rankAll = [...g.byCall.entries()].sort((x, y) => y[1] - x[1]);
+  const allTot = rankAll.reduce((p, q) => p + q[1], 0) || 1;
+  let t10 = (s.mk === "All" ? topC : rankAll).slice(0, 10);
+  if (s.mk !== "All" && !t10.some(d => d[0] === +s.mk)) t10 = t10.slice(0, 9).concat(rankAll.filter(d => d[0] === +s.mk));
+  const den = s.mk === "All" ? g.total : allTot;
+  const rk = c => rankAll.findIndex(d => d[0] === c) + 1;
+  t10 = t10.reverse();
+  Plotly.react("pMarkets", [{type:"bar", orientation:"h", x:t10.map(d => d[1]), y:t10.map(d => "#" + rk(d[0]) + " " + D.countries[d[0]].name),
+    customdata:t10.map(d => [d[0], pct(d[1], den), D.countries[d[0]].region]),
+    marker:{color:t10.map(d => (s.mk === "All" || d[0] === +s.mk) ? colourOf(d[0]) : "#d5d8dc")},
+    text:t10.map(d => pct(d[1], den).toFixed(1) + "%"), textposition:"outside", cliponaxis:false,
+    hovertemplate:"<b>%{y}</b> (%{customdata[2]})<br>%{x:,} arrivals<br>%{customdata[1]:.1f}% of selection<extra></extra>"}],
+    {...BASE, margin:{l:115,r:50,t:6,b:40}, xaxis:{...AX, tickformat:".2s", title:{text:"Arrivals", font:{color:"#5f6368", size:11}}},
+     yaxis:{...AX, gridcolor:NOGRID}, bargap:0.25}, CFG);
+
+  // region donut
+  const reg = [...g.byR.entries()].filter(d => d[1] > 0 && d[0] !== "Unknown").sort((x, y) => y[1] - x[1]);
+  Plotly.react("pRegion", [{type:"pie", hole:0.55, labels:reg.map(d => d[0]), values:reg.map(d => d[1]), sort:false, direction:"clockwise",
+    marker:{colors:reg.map(d => REGION_COL[d[0]] || GREY), line:{color:"#fff", width:2}}, textposition:"inside",
+    texttemplate:reg.map(d => d[1] / g.total >= 0.03 ? "%{percent:.1%}" : ""),
+    insidetextorientation:"horizontal", hovertemplate:"<b>%{label}</b><br>%{value:,} arrivals<br>%{percent}<extra></extra>"}],
+    {...BASE, margin:{l:10,r:10,t:10,b:10}, legend:{x:1, y:0.5, font:{size:11}},
+     annotations:[{text:"<b>" + fmt(g.total) + "</b><br><span style='font-size:11px;color:#5f6368'>arrivals</span>", showarrow:false, font:{size:18}}]}, CFG);
+}
+const fmtFull = n => Math.round(n).toLocaleString("en-US");
+
+// ===================================================================== page 2
+function renderMarkets(s, g) {
+  const topC = [...g.byC.entries()].sort((x, y) => y[1] - x[1]);
+  const topS = [...g.byS.entries()].sort((x, y) => y[1] - x[1]);
+  const st = topS.slice(0, 10).reverse();
+  Plotly.react("pStates", [{type:"bar", orientation:"h", x:st.map(d => d[1]), y:st.map(d => D.states[d[0]]),
+    customdata:st.map(d => [d[0], pct(d[1], g.total)]), marker:{color:CAT[0]}, text:st.map(d => pct(d[1], g.total).toFixed(1) + "%"),
+    textposition:"outside", cliponaxis:false,
+    hovertemplate:"<b>%{y}</b><br>%{x:,} entries<br>%{customdata[1]:.1f}% of selection<extra></extra>"}],
+    {...BASE, margin:{l:115,r:50,t:6,b:40}, xaxis:{...AX, tickformat:".2s", title:{text:"Arrivals entering through the state", font:{color:"#5f6368", size:11}}},
+     yaxis:{...AX, gridcolor:NOGRID}, bargap:0.25}, CFG);
+
+  // sankey
+  const topM = topC.slice(0, 6).map(d => d[0]);
+  const stList = [...new Set([...g.flow.entries()].filter(([k]) => topM.includes(+k.split("|")[0]))
+                  .sort((x, y) => y[1] - x[1]).map(([k]) => +k.split("|")[1]))].slice(0, 7);
+  const labels = topM.map(c => D.countries[c].name).concat(stList.map(x => D.states[x]), ["Other states"]);
+  const src = [], tgt = [], val = [], lc = [];
+  topM.forEach((c, i) => {
+    let other = 0;
+    D.states.forEach((_, si) => {
+      const v = g.flow.get(c + "|" + si) || 0; if (!v) return;
+      const j = stList.indexOf(si);
+      if (j < 0) other += v; else { src.push(i); tgt.push(topM.length + j); val.push(v); lc.push(colourOf(c) + "66"); }
+    });
+    if (other) { src.push(i); tgt.push(labels.length - 1); val.push(other); lc.push(colourOf(c) + "66"); }
+  });
+  Plotly.react("pSankey", [{type:"sankey", arrangement:"snap",
+    node:{label:labels, pad:10, thickness:14, line:{width:0}, color:topM.map(c => colourOf(c)).concat(stList.map(() => "#8a9099"), ["#c9ccd1"]),
+          hovertemplate:"<b>%{label}</b><br>%{value:,} arrivals<extra></extra>"},
+    link:{source:src, target:tgt, value:val, color:lc, hovertemplate:"%{source.label} → %{target.label}<br><b>%{value:,}</b><extra></extra>"}}],
+    {...BASE, margin:{l:8,r:8,t:8,b:8}, font:{family:"Arial", size:11, color:"#191919"}}, CFG);
+
+  // growth bubble
+  const pts = topC.filter(d => d[1] >= 5000 && (g.byCprev.get(d[0]) || 0) > 0).slice(0, 45)
+                  .map(d => ({c:d[0], v:d[1], gr:(d[1] / g.byCprev.get(d[0]) - 1) * 100}));
+  const groups = {};
+  pts.forEach(p => { const r = D.countries[p.c].region; (groups[r] = groups[r] || []).push(p); });
+  const maxV = Math.max(1, ...pts.map(p => p.v));
+  const byG = [...pts].sort((x, y) => y.gr - x.gr);
+  const LBL = new Set(pts.slice(0, 10).map(p => p.c).concat(byG.slice(0, 3).map(p => p.c), byG.slice(-3).map(p => p.c)));
+  const traces = Object.entries(groups).map(([r, ps]) => ({type:"scatter", mode:"markers+text", name:r,
+    x:ps.map(p => p.v), y:ps.map(p => Math.max(-100, Math.min(p.gr, 400))), customdata:ps.map(p => [p.c, p.gr, D.countries[p.c].name]),
+    text:ps.map(p => LBL.has(p.c) ? D.countries[p.c].name : ""), textposition:"top right", textfont:{size:10, color:"#5f6368"},
+    marker:{size:ps.map(p => 8 + 42 * Math.sqrt(p.v / maxV)), color:REGION_COL[r] || GREY, opacity:0.8, line:{color:"#fff", width:1}},
+    hovertemplate:"<b>%{customdata[2]}</b><br>%{x:,} arrivals<br>%{customdata[1]:+.1f}% vs previous period<extra></extra>"}));
+  const tg = g.prev ? (g.total / g.prev - 1) * 100 : null;
+  Plotly.react("pGrowth", traces, {...BASE, margin:{l:60,r:20,t:26,b:45}, legend:{orientation:"h", y:1.08, font:{size:11}},
+    xaxis:{...AX, type:"log", title:{text:"Arrivals in the selected period (log scale)", font:{color:"#5f6368", size:11}}},
+    yaxis:{...AX, ticksuffix:"%", title:{text:"Growth vs a year earlier", font:{color:"#5f6368", size:11}}},
+    shapes:[{type:"line", xref:"paper", x0:0, x1:1, y0:0, y1:0, line:{color:"#999", width:1}}].concat(tg === null ? [] :
+            [{type:"line", xref:"paper", x0:0, x1:1, y0:tg, y1:tg, line:{color:"#5f6368", width:1, dash:"dash"}}]),
+    annotations: pts.length ? (tg === null ? [] : [{xref:"paper", x:0.01, y:tg, text:"all selected: " + (tg >= 0 ? "+" : "") + tg.toFixed(1) + "%",
+                 showarrow:false, yanchor:"bottom", xanchor:"left", font:{size:10, color:"#5f6368"}}])
+               : [{xref:"paper", yref:"paper", x:0.5, y:0.5, text:"Year-on-year growth needs data 12 months before the start – choose a start from Jan 2021", showarrow:false, font:{color:"#5f6368"}}]}, CFG);
+
+  // female share
+  const xs = D.months.map(m => m + "-01");
+  const fs = g.mFem.map((f, i) => (f + g.mMale[i]) >= 50 ? f / (f + g.mMale[i]) * 100 : null);
+  Plotly.react("pFem", [{x:xs, y:fs.map((v, i) => (i >= s.a && i <= s.b) ? v : null), type:"scatter", mode:"lines+markers",
+    marker:{size:5, color:CAT[1]}, line:{color:CAT[1], width:2}, hovertemplate:"%{x|%b %Y}<br><b>%{y:.1f}%</b> female<extra></extra>"}],
+    {...BASE, showlegend:false, shapes:[{type:"line", xref:"paper", x0:0, x1:1, y0:50, y1:50, line:{color:"#999", width:1}}],
+     xaxis:{...AX, type:"date", range:[xs[s.a], xs[s.b]]}, yaxis:{...AX, range:[0, 100], ticksuffix:"%", title:{text:"Female share", font:{color:"#5f6368", size:11}}}}, CFG);
+}
+
+// ===================================================================== page 3
+function renderSeason(s, g) {
+  const years = [...new Set(D.months.slice(s.a, s.b + 1).map(m => m.slice(0, 4)))];
+  const z = years.map(y => MONTHS.map((_, mi) => {
+    const k = D.months.indexOf(y + "-" + String(mi + 1).padStart(2, "0"));
+    return (k < s.a || k > s.b) ? null : g.monthly[k];
+  }));
+  Plotly.react("pHeat", [{type:"heatmap", x:MONTHS, y:years, z, xgap:2, ygap:2, texttemplate:"%{z:.3s}", textfont:{size:10},
+    colorscale:[[0,"#f4f8fd"],[0.25,"#cce3fd"],[0.5,"#84b9f3"],[0.75,"#2370cd"],[1,"#0e3d7e"]],
+    hovertemplate:"%{x} %{y}<br><b>%{z:,}</b> arrivals<extra></extra>", colorbar:{thickness:10, tickformat:".2s", outlinewidth:0, title:{text:"Arrivals", side:"right"}}}],
+    {...BASE, margin:{l:50,r:10,t:6,b:30}, xaxis:{...AX, gridcolor:NOGRID}, yaxis:{...AX, autorange:"reversed", type:"category", gridcolor:NOGRID}}, CFG);
+
+  const box = MONTHS.map((m, mi) => {
+    const v = []; for (let k = s.a; k <= s.b; k++) if (+D.months[k].slice(5) === mi + 1) v.push(g.monthly[k]);
+    return {type:"box", name:m, y:v, boxpoints:"all", jitter:0.3, pointpos:0, marker:{size:4, color:"#5f6368"},
+            fillcolor:"#cce3fd", line:{color:CAT[0], width:1.5}, hovertemplate:m + ": %{y:,}<extra></extra>"};
+  });
+  Plotly.react("pBox", box, {...BASE, showlegend:false, margin:{l:60,r:10,t:6,b:40},
+    xaxis:{...AX, gridcolor:NOGRID, title:{text:"Calendar month", font:{color:"#5f6368", size:11}}},
+    yaxis:{...AX, tickformat:".2s", title:{text:"Arrivals in the month", font:{color:"#5f6368", size:11}}}}, CFG);
+
+  const vals = [...g.byC.values()].filter(v => v > 0);
+  const med = vals.length ? [...vals].sort((x, y) => x - y)[Math.floor(vals.length / 2)] : 0;
+  Plotly.react("pHist", [{type:"histogram", x:vals.map(v => Math.log10(v)), xbins:{start:0, end:8, size:0.5},
+    marker:{color:CAT[0], line:{color:"#fff", width:1}}, hovertemplate:"%{y} nationalities<extra></extra>"}],
+    {...BASE, margin:{l:55,r:10,t:10,b:45}, bargap:0.02,
+     xaxis:{...AX, tickvals:[0,1,2,3,4,5,6,7,8], ticktext:["1","10","100","1k","10k","100k","1M","10M","100M"], range:[0, 8],
+            title:{text:"Total arrivals from one nationality (log scale)", font:{color:"#5f6368", size:11}}},
+     yaxis:{...AX, title:{text:"Number of nationalities", font:{color:"#5f6368", size:11}}},
+     shapes: vals.length ? [{type:"line", x0:Math.log10(med), x1:Math.log10(med), yref:"paper", y0:0, y1:1, line:{color:"#191919", width:1, dash:"dash"}}] : [],
+     annotations: vals.length ? [{x:Math.log10(med), yref:"paper", y:1, text:" median " + fmt(med), showarrow:false, xanchor:"left", font:{size:10}}] : []}, CFG);
+}
+
+// ===================================================================== page 4
+function spendSel() {
+  let a = +$("sFrom").value, b = +$("sTo").value; if (a > b) [a, b] = [b, a];
+  const on = [...document.querySelectorAll("#sProducts input")].filter(cb => cb.checked).map(cb => +cb.dataset.p);
+  return {a, b, on, mode:$("sMode").value};
+}
+function renderSpending() {
+  const s = spendSel(), S = D.spend;
+  const yrs = S.years.filter(y => y >= s.a && y <= s.b);
+  const val = (pi, y) => { const r = S.rows.find(r => r[0] === y && r[1] === pi); return r && r[2] !== null ? r[2] : 0; };
+  const yTot = y => S.products.reduce((p, _, pi) => p + val(pi, y), 0);
+  const selTot = y => s.on.reduce((p, pi) => p + val(pi, y), 0);
+  const total = yrs.reduce((p, y) => p + selTot(y), 0);
+  $("sTotal").textContent = "RM" + (total / 1000).toFixed(1) + "bn";
+  $("sTotalSub").textContent = s.a + " – " + s.b + " · " + s.on.length + " of " + S.products.length + " products";
+  const last = selTot(s.b);
+  $("sLast").textContent = "RM" + (last / 1000).toFixed(1) + "bn";
+  $("sLastSub").textContent = s.b + (s.b === 2022 ? " (preliminary)" : "") + " · " + (yTot(s.b) ? pct(last, yTot(s.b)).toFixed(0) : 0) + "% of all spending";
+  if (s.b > s.a && selTot(s.a) > 0) {
+    const cagr = (Math.pow(last / selTot(s.a), 1 / (s.b - s.a)) - 1) * 100;
+    $("sCagr").innerHTML = '<span class="' + (cagr >= 0 ? "up" : "down") + '">' + (cagr >= 0 ? "+" : "") + cagr.toFixed(1) + "%</span>";
+    $("sCagrSub").textContent = "compound annual growth " + s.a + " → " + s.b;
+  } else { $("sCagr").textContent = "–"; $("sCagrSub").textContent = "select at least two years"; }
+  const lastMix = s.on.map(pi => [pi, val(pi, s.b)]).sort((x, y) => y[1] - x[1]);
+  $("sTop").textContent = lastMix.length ? S.products[lastMix[0][0]] : "–";
+  $("sTopSub").textContent = lastMix.length ? pct(lastMix[0][1], yTot(s.b)).toFixed(1) + "% of " + s.b + " spending" : "";
+  const per = S.annual.filter(r => r.year >= s.a && r.year <= s.b && r.per_tourist);
+  if (per.length) { const r = per[per.length - 1]; $("sPer").textContent = "RM" + fmtFull(r.per_tourist); $("sPerSub").textContent = r.year + " (Tourism Malaysia; data 2015–2020)"; }
+  else { $("sPer").textContent = "–"; $("sPerSub").textContent = "only available for 2015–2020"; }
+
+  // insight
+  const pre = S.annual.find(r => r.year === 2019), y22 = S.annual.find(r => r.year === 2022);
+  let t = "<b>" + s.a + " – " + s.b + ":</b> visitors spent RM" + (total / 1000).toFixed(1) + " billion on the selected products.";
+  if (lastMix.length) t += " In " + s.b + " the biggest item was <b>" + S.products[lastMix[0][0]] + "</b> (" + pct(lastMix[0][1], yTot(s.b)).toFixed(0) + "%).";
+  if (s.b >= 2022 && pre && y22) t += " Spending in 2022 (preliminary) was still <b class='down'>" + ((y22.total / pre.total - 1) * 100).toFixed(0) + "%</b> below 2019 even though borders reopened in April 2022.";
+  $("sInsight").innerHTML = t;
+
+  // stacked area
+  const traces = s.on.map(pi => {
+    const p = S.products[pi];
+    return {type:"scatter", mode:"lines", stackgroup:"one", name:p, x:yrs,
+            y:yrs.map(y => s.mode === "pct" ? (yTot(y) ? pct(val(pi, y), yTot(y)) : 0) : val(pi, y) / 1000),
+            line:{width:0.5, color:PRODUCT_COL[p]}, fillcolor:PRODUCT_COL[p],
+            hovertemplate:"<b>" + p + "</b><br>%{x}: " + (s.mode === "pct" ? "%{y:.1f}%" : "RM%{y:.2f}bn") + "<extra></extra>"};
+  });
+  const ev = [[2003, "SARS"], [2020, "COVID-19"], [2022, "2022p"]].filter(e => e[0] >= s.a && e[0] <= s.b);
+  Plotly.react("pSpendArea", traces, {...BASE, hovermode:"x unified", legend:{orientation:"h", y:-0.2, font:{size:11}, traceorder:"normal"},
+    margin:{l:60,r:20,t:24,b:70},
+    xaxis:{...AX, dtick:1, tickangle:-45, range:[s.a, s.b]},
+    yaxis:{...AX, title:{text:s.mode === "pct" ? "% of the year's spending" : "RM billion", font:{color:"#5f6368", size:11}}, ticksuffix:s.mode === "pct" ? "%" : ""},
+    shapes:ev.map(e => ({type:"line", x0:e[0], x1:e[0], yref:"paper", y0:0, y1:1, line:{color:"#999", width:1, dash:"dot"}})),
+    annotations:ev.map(e => ({x:e[0], yref:"paper", y:1, text:e[1], showarrow:false, yanchor:"bottom", font:{size:10, color:"#5f6368"}}))}, CFG);
+
+  // donut
+  const mix = lastMix.filter(d => d[1] > 0);
+  Plotly.react("pSpendDonut", [{type:"pie", hole:0.55, labels:mix.map(d => S.products[d[0]]), values:mix.map(d => d[1]), sort:false,
+    direction:"clockwise", marker:{colors:mix.map(d => PRODUCT_COL[S.products[d[0]]]), line:{color:"#fff", width:2}}, textposition:"inside",
+    texttemplate:mix.map(d => d[1] / mix.reduce((p, q) => p + q[1], 0) >= 0.03 ? "%{percent:.1%}" : ""),
+    hovertemplate:"<b>%{label}</b><br>RM%{value:,.1f} million<br>%{percent}<extra></extra>"}],
+    {...BASE, margin:{l:10,r:10,t:10,b:10}, legend:{x:1, y:0.5, font:{size:11}},
+     annotations:[{text:"<b>" + s.b + "</b><br><span style='font-size:11px;color:#5f6368'>RM" + (last / 1000).toFixed(1) + "bn</span>", showarrow:false, font:{size:18}}]}, CFG);
+
+  // receipts vs tourists
+  const e = S.annual.filter(r => r.tourists);
+  Plotly.react("pReceipts", [
+    {type:"bar", name:"Receipts (RM bn)", x:e.map(r => String(r.year)), y:e.map(r => r.receipts_bn), marker:{color:CAT[0]},
+     customdata:e.map(r => r.tourists), hovertemplate:"%{x}: RM%{y:.1f}bn receipts<br>%{customdata:,} tourists<extra></extra>"},
+    {type:"scatter", name:"Receipts per tourist (RM)", x:e.map(r => String(r.year)), y:e.map(r => r.per_tourist), yaxis:"y2", mode:"lines+markers+text",
+     text:e.map(r => "RM" + fmtFull(r.per_tourist)), textposition:"top center", textfont:{size:10},
+     line:{color:CAT[1], width:2.5}, marker:{size:7}, hovertemplate:"%{x}: RM%{y:,.0f} per tourist<extra></extra>"}],
+    {...BASE, legend:{orientation:"h", y:1.1, font:{size:11}}, margin:{l:55,r:60,t:30,b:40},
+     xaxis:{...AX, gridcolor:NOGRID}, yaxis:{...AX, title:{text:"Receipts (RM billion)", font:{color:"#5f6368", size:11}}, range:[0, 100]},
+     yaxis2:{...AX, overlaying:"y", side:"right", showgrid:false, range:[0, 4000], dtick:1000, tickprefix:"RM", title:{text:"RM per tourist", font:{color:CAT[1], size:11}}}}, CFG);
+}
+
+// ===================================================================== CSV download
+function downloadCSV() {
+  const s = selection(), g = aggregate(s);
+  const lines = ["month,arrivals,arrivals_male,arrivals_female,filter_region,filter_market,filter_state,filter_sex"];
+  for (let k = s.a; k <= s.b; k++)
+    lines.push([D.months[k], g.monthly[k], g.mMale[k], g.mFem[k], s.reg, s.mk === "All" ? "All" : D.countries[+s.mk].name,
+                s.st === "All" ? "All" : D.states[+s.st], s.sex].map(v => '"' + v + '"').join(","));
+  const blob = new Blob([lines.join("\n")], {type:"text/csv"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "arrivals_" + D.months[s.a] + "_" + D.months[s.b] + ".csv"; a.click();
+}
+
+// ===================================================================== update + navigation
+function update() {
+  if (TAB === "spending") { renderSpending(); writeHash(); return; }
+  if (TAB === "about") { writeHash(); return; }
+  const s = selection(), g = aggregate(s);
+  const bits = [];
+  if (s.reg !== "All") bits.push(s.reg);
+  if (s.mk !== "All") bits.push(D.countries[+s.mk].name);
+  if (s.st !== "All") bits.push("via " + D.states[+s.st]);
+  if (s.sex !== "all") bits.push(s.sex);
+  $("selInfo").textContent = bits.length ? "Filtered: " + bits.join(" · ") : "All markets, gateways and visitors";
+  if (TAB === "overview") renderOverview(s, g);
+  if (TAB === "markets") renderMarkets(s, g);
+  if (TAB === "season") renderSeason(s, g);
+  if (typeof bindHandlers === "function") bindHandlers();
+  writeHash();
+}
+function showTab(t) {
+  TAB = t;
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+  document.querySelectorAll(".tab").forEach(sec => sec.hidden = sec.id !== "tab-" + t);
+  $("arrFilters").hidden = !["overview", "markets", "season"].includes(t);
+  $("spFilters").hidden = t !== "spending";
+  update();
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+["fFrom", "fTo", "fMarket", "fState", "fSex"].forEach(id => $(id).addEventListener("change", update));
+$("fRegion").addEventListener("change", () => { fillMarkets(); update(); });
+$("reset").addEventListener("click", () => { setDefaults(); update(); });
+$("dl").addEventListener("click", downloadCSV);
+["sFrom", "sTo", "sMode"].forEach(id => $(id).addEventListener("change", update));
+$("sProducts").addEventListener("change", update);
+$("sReset").addEventListener("click", () => { setSpendDefaults(); update(); });
+
+setDefaults(); setSpendDefaults(); readHash(); showTab(TAB);
+
+// click-to-filter (cross-filtering). Plotly adds .on() to a div only after its first plot,
+// and charts on hidden pages are drawn lazily, so handlers are bound on first render.
+var HANDLERS = {
+  pMarkets: ["plotly_click", e => { $("fRegion").value = "All"; fillMarkets(); $("fMarket").value = e.points[0].customdata[0]; update(); }],
+  pRegion:  ["plotly_click", e => { $("fRegion").value = e.points[0].label; fillMarkets(); update(); }],
+  pStates:  ["plotly_click", e => { $("fState").value = e.points[0].customdata[0]; update(); }],
+  pGrowth:  ["plotly_click", e => { $("fRegion").value = "All"; fillMarkets(); $("fMarket").value = e.points[0].customdata[0]; showTab("overview"); }],
+  pTrend:   ["plotly_relayout", e => {
+    if (e["xaxis.range[0]"]) {
+      const a = String(e["xaxis.range[0]"]).slice(0, 7), b = String(e["xaxis.range[1]"]).slice(0, 7);
+      const ia = D.months.findIndex(m => m >= a), ib = D.months.map(m => m <= b).lastIndexOf(true);
+      if (ia >= 0 && ib >= ia) { $("fFrom").value = ia; $("fTo").value = ib; update(); }
+    }
+  }],
+};
+function bindHandlers() {
+  if (!HANDLERS) return;
+  for (const [id, [ev, fn]] of Object.entries(HANDLERS)) {
+    const el = $(id);
+    if (el.on && !el.dataset.bound) { el.on(ev, fn); el.dataset.bound = "1"; }
+  }
+}
+bindHandlers();
+</script>
+</body>
+</html>

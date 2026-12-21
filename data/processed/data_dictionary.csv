@@ -1,0 +1,25 @@
+dataset,variable,description,data_type,measurement_level,example
+A,date,First day of the reference month,date (YYYY-MM-DD),Interval (time),2025-12-01
+A,country,"Nationality of the visitor, ISO 3166-1 alpha-3 code ('ALL' = national total)",string,Nominal,SGP
+A,arrivals,Foreign arrivals in the month,integer,Ratio,"2,070,239 (SGP, Dec 2025)"
+A,arrivals_male,Arrivals recorded as male,integer,Ratio,"1,130,563"
+A,arrivals_female,Arrivals recorded as female,integer,Ratio,"939,676"
+B,date,First day of the reference month,date,Interval (time),2025-12-01
+B,country,Nationality (ISO-3),string,Nominal,CHN
+B,soe,State of entry - state where the visitor crossed the border (14 states / FT),string,Nominal,Selangor
+B,arrivals / arrivals_male / arrivals_female,Arrivals by sex for nationality x state x month,integer,Ratio,"187,174 (CHN via Selangor, Dec 2025)"
+C,Products,"Tourism product (UN TSA classification, 8 categories)",string,Nominal,Accommodation services
+C,Year,Reference year,integer,Interval,2019
+C,Value in RM Million,Inbound visitor spending on the product,"float (text in raw, '-' = missing)",Ratio,"22,007.3 (accommodation, 2019)"
+C,Status data,"f = final, p = preliminary",string,Nominal,f
+D,Products / Year / Value RM Million,Same structure for overnight tourists only (2000-2021),string / text / float,Nominal / Interval / Ratio,2021p
+E,YEAR,Reference year,integer,Interval,2019
+E,NO. OF TOURISTS,Tourist arrivals counted by Tourism Malaysia,text with commas -> integer,Ratio,"26,100,784"
+E,RECEIPTS,Tourism receipts (RM),text with 'RM' -> float,Ratio,"RM86,143,500,000.00"
+derived,region,World region of the nationality (7 groups),string,Nominal,ASEAN
+derived,phase,"Policy phase: pre-closure, border closure, reopening, visa-free era",string,Ordinal,4 Visa-free era
+derived,year / month,Calendar year and month number,integer,Interval / Ordinal (cyclic),2025 / 12
+derived,female_share_pct,Female / (male + female) x 100,float,Ratio,"45.4 (SGP, Dec 2025)"
+derived,yoy_growth_pct,Year-on-year % change of monthly arrivals,float,Ratio,+4.3 (Dec 2025)
+derived,receipts_per_tourist_rm,Receipts / tourists,float,Ratio,"3,300 (2019)"
+derived,spend_per_arrival_rm,TSA visitor spending / Immigration arrivals,float,Ratio,"2,207 (2022)"

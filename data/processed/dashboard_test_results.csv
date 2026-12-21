@@ -1,0 +1,26 @@
+test,result,detail
+Initial load renders KPIs,PASS,Foreign arrivals = 115.66M
+Date filter (From/To) changes totals,PASS,2025 total = 43.15M
+Region filter (East Asia),PASS,East Asia 2025 = 6.28M
+Region filter narrows market list,PASS,7 markets listed
+Market filter (China),PASS,"China 2025 = 4.77M, ▲ +25.7%"
+Gateway-state filter (Selangor),PASS,China via Selangor 2025 = 2.70M
+Visitor-sex filter (female),PASS,female only = 1.30M
+Reset restores defaults,PASS,after reset = 115.66M
+Click bar in market chart filters to Singapore,PASS,selection: Filtered: Singapore
+Click donut slice filters region,PASS,selection: Filtered: South Asia
+Drag on trend chart sets date range,PASS,Dec 2023 – Nov 2024 (12 months)
+Navigation: page 'markets' draws its charts,PASS,4/4 charts drawn
+Navigation: page 'season' draws its charts,PASS,3/3 charts drawn
+Navigation: page 'spending' draws its charts,PASS,3/3 charts drawn
+Navigation: page 'overview' draws its charts,PASS,3/3 charts drawn
+Click bar in state chart filters gateway,PASS,selection: Filtered: via Sarawak
+Spending year-range filter,PASS,"2015-2019 spending = RM419.1bn, growth +4.6%"
+Spending product filter (untick Shopping),PASS,RM281.9bn without shopping
+Spending unit toggle (% share),PASS,y-axis suffix = %
+Spending reset,PASS,RM1163.3bn
+Selection stored in URL hash,PASS,#tab=spending&sfrom=2000&sto=2022
+Download CSV produces a file,PASS,CSV blob created
+Total test time,INFO,4451 ms for all interactions
+Headless load + full test run,INFO,11.4 s wall-clock
+Dashboard file size,INFO,6.1 MB single HTML file

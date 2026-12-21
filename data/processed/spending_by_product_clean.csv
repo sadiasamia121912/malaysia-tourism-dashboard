@@ -1,0 +1,185 @@
+year,product,product_short,status,visitor_spend_rm_mn,tourist_spend_rm_mn,excursionist_spend_rm_mn,share_of_year_pct
+2000,Accommodation services,Accommodation,Final,5686.0,5686.0,0.0,30.314662572107952
+2000,Food and beverage serving services,Food & beverage,Final,3792.8,3380.4,412.4000000000001,20.221148822281226
+2000,Passenger transport services,Passenger transport,Final,2197.9,1958.9,239.0,11.718008594308138
+2000,Travel agencies and other reservation services,Travel agencies,Final,816.9,728.1,88.79999999999995,4.355266946034996
+2000,"Cultural, sports and recreational services","Culture, sport & recreation",Final,972.5,866.8,105.70000000000005,5.1848416024226145
+2000,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2000,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,4493.0,4004.5,488.5,23.95423477602551
+2000,Country-specific tourism characteristic services,Other tourism services,Final,797.5,710.8,86.70000000000005,4.251836686819574
+2001,Accommodation services,Accommodation,Final,8453.3,8453.3,0.0,32.72426728192661
+2001,Food and beverage serving services,Food & beverage,Final,4431.4,4020.8,410.59999999999945,17.154758264006905
+2001,Passenger transport services,Passenger transport,Final,3764.0,3415.2,348.8000000000002,14.571131043399827
+2001,Travel agencies and other reservation services,Travel agencies,Final,987.7,896.2,91.5,3.82356698500691
+2001,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1254.7,1138.4,116.29999999999995,4.857172720550946
+2001,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2001,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,5712.8,5183.4,529.4000000000005,22.115291558112258
+2001,Country-specific tourism characteristic services,Other tourism services,Final,1228.0,1114.2,113.79999999999995,4.753812146996543
+2002,Accommodation services,Accommodation,Final,9435.9,9435.9,0.0,34.972128741494075
+2002,Food and beverage serving services,Food & beverage,Final,5119.7,4769.5,350.1999999999998,18.9750641187197
+2002,Passenger transport services,Passenger transport,Final,3791.3,3532.0,259.3000000000002,14.051635953923473
+2002,Travel agencies and other reservation services,Travel agencies,Final,857.9,799.2,58.69999999999993,3.1796213659881696
+2002,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1273.0,1185.9,87.09999999999991,4.718100010377596
+2002,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2002,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,5700.8,5310.9,389.90000000000055,21.128785969489865
+2002,Country-specific tourism characteristic services,Other tourism services,Final,802.6,747.7,54.89999999999998,2.974663840007116
+2003,Accommodation services,Accommodation,Final,8388.7,8388.7,0.0,37.93628971717482
+2003,Food and beverage serving services,Food & beverage,Final,3714.1,3491.7,222.4000000000001,16.796306178377936
+2003,Passenger transport services,Passenger transport,Final,2830.9,2661.4,169.5,12.802203268724618
+2003,Travel agencies and other reservation services,Travel agencies,Final,1064.4,1000.7,63.700000000000045,4.813545218563172
+2003,"Cultural, sports and recreational services","Culture, sport & recreation",Final,905.8,851.6,54.19999999999993,4.0963070828396475
+2003,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2003,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,4688.0,4407.3,280.6999999999998,21.20058247334099
+2003,Country-specific tourism characteristic services,Other tourism services,Final,520.7,489.7,31.000000000000057,2.3547660609788084
+2004,Accommodation services,Accommodation,Final,9251.2,9251.2,0.0,30.124389449690657
+2004,Food and beverage serving services,Food & beverage,Final,5427.0,5159.3,267.6999999999998,17.67176815369586
+2004,Passenger transport services,Passenger transport,Final,4709.7,4477.3,232.39999999999964,15.336046890263757
+2004,Travel agencies and other reservation services,Travel agencies,Final,1341.3,1275.0,66.29999999999995,4.367632692933897
+2004,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1933.8,1838.4,95.39999999999986,6.296971670465647
+2004,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2004,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,6986.6,6641.9,344.7000000000007,22.75024422012374
+2004,Country-specific tourism characteristic services,Other tourism services,Final,1060.4,1008.3,52.100000000000136,3.4529469228264413
+2005,Accommodation services,Accommodation,Final,10704.6,10704.6,0.0,32.347608514341665
+2005,Food and beverage serving services,Food & beverage,Final,6699.5,6358.9,340.60000000000036,20.2448296285552
+2005,Passenger transport services,Passenger transport,Final,5218.3,4952.9,265.40000000000055,15.768877446180996
+2005,Travel agencies and other reservation services,Travel agencies,Final,1077.3,1022.5,54.799999999999955,3.255430249845886
+2005,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1346.7,1278.2,68.5,4.069514450447837
+2005,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2005,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,7002.5,6646.5,356.0,21.160447716091912
+2005,Country-specific tourism characteristic services,Other tourism services,Final,1043.5,990.5,53.0,3.15329199453651
+2006,Accommodation services,Accommodation,Final,12840.2,12840.2,0.0,34.1740988851007
+2006,Food and beverage serving services,Food & beverage,Final,7159.5,6782.8,376.6999999999998,19.054957163274594
+2006,Passenger transport services,Passenger transport,Final,5053.6,4787.8,265.8000000000002,13.450119634097982
+2006,Travel agencies and other reservation services,Travel agencies,Final,765.7,725.4,40.30000000000007,2.037904979386739
+2006,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1416.6,1342.1,74.5,3.770270593965331
+2006,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2006,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,9839.5,9321.8,517.7000000000007,26.187757665764423
+2006,Country-specific tourism characteristic services,Other tourism services,Final,497.8,471.6,26.19999999999999,1.324891078410237
+2007,Accommodation services,Accommodation,Final,14235.6,14235.6,0.0,30.017902441184475
+2007,Food and beverage serving services,Food & beverage,Final,8693.3,8338.7,354.59999999999854,18.33112979375291
+2007,Passenger transport services,Passenger transport,Final,7156.3,6864.4,291.90000000000055,15.090134257765634
+2007,Travel agencies and other reservation services,Travel agencies,Final,2113.3,2027.1,86.20000000000027,4.456210713208797
+2007,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1488.9,1428.2,60.700000000000045,3.1395694557784406
+2007,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2007,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,12775.7,12254.6,521.1000000000004,26.939483844575605
+2007,Country-specific tourism characteristic services,Other tourism services,Final,960.6,921.4,39.200000000000045,2.025569493734146
+2008,Accommodation services,Accommodation,Final,15463.1,15463.1,0.0,30.820301444237597
+2008,Food and beverage serving services,Food & beverage,Final,8929.4,8772.3,157.10000000000036,17.797647283932406
+2008,Passenger transport services,Passenger transport,Final,7718.7,7582.9,135.80000000000018,15.384538724941102
+2008,Travel agencies and other reservation services,Travel agencies,Final,2068.4,2032.0,36.40000000000009,4.122634627420184
+2008,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1513.4,1486.8,26.600000000000136,3.016435527527416
+2008,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2008,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,13520.3,13282.4,237.89999999999964,26.948006649153506
+2008,Country-specific tourism characteristic services,Other tourism services,Final,958.5,941.7,16.799999999999955,1.9104357427877812
+2009,Accommodation services,Accommodation,Final,16573.8,16573.8,0.0,30.133743509185322
+2009,Food and beverage serving services,Food & beverage,Final,9702.9,9290.5,412.39999999999964,17.641379761748922
+2009,Passenger transport services,Passenger transport,Final,7861.9,7527.8,334.09999999999945,14.294155721371327
+2009,Travel agencies and other reservation services,Travel agencies,Final,2371.8,2271.0,100.80000000000018,4.3123009119867355
+2009,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1664.7,1594.0,70.70000000000005,3.0266832482436623
+2009,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2009,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,15773.5,15103.1,670.3999999999996,28.678673764745245
+2009,Country-specific tourism characteristic services,Other tourism services,Final,1052.2,1007.5,44.700000000000045,1.913063082718797
+2010,Accommodation services,Accommodation,Final,17343.2,17343.2,0.0,27.495109183320814
+2010,Food and beverage serving services,Food & beverage,Final,10176.9,9716.7,460.1999999999989,16.133987767409565
+2010,Passenger transport services,Passenger transport,Final,12777.8,12413.0,364.7999999999993,20.25733463966492
+2010,Travel agencies and other reservation services,Travel agencies,Final,2544.2,2429.2,115.0,4.03345730800572
+2010,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1834.2,1751.3,82.90000000000009,2.9078560625517227
+2010,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2010,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,16981.1,16213.3,767.7999999999993,26.92105254813927
+2010,Country-specific tourism characteristic services,Other tourism services,Final,1420.0,1355.8,64.20000000000005,2.2512024909079957
+2011,Accommodation services,Accommodation,Final,17961.3,17961.3,0.0,27.488055192509584
+2011,Food and beverage serving services,Food & beverage,Final,10244.7,9797.1,447.60000000000036,15.678535464064572
+2011,Passenger transport services,Passenger transport,Final,12256.1,11946.0,310.10000000000036,18.756791170177927
+2011,Travel agencies and other reservation services,Travel agencies,Final,2805.1,2682.5,122.59999999999991,4.292937795176777
+2011,"Cultural, sports and recreational services","Culture, sport & recreation",Final,2317.3,2216.0,101.30000000000018,3.546406457082866
+2011,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2011,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,18294.2,17494.8,799.4000000000015,27.997526866251825
+2011,Country-specific tourism characteristic services,Other tourism services,Final,1463.5,1399.6,63.90000000000009,2.239747054736449
+2012,Accommodation services,Accommodation,Final,18651.5,18651.5,0.0,27.80888112920324
+2012,Food and beverage serving services,Food & beverage,Final,10149.2,9689.1,460.10000000000036,15.132182202852828
+2012,Passenger transport services,Passenger transport,Final,12642.8,12273.8,369.0,18.850072237637225
+2012,Travel agencies and other reservation services,Travel agencies,Final,2537.3,2422.3,115.0,3.783045550713207
+2012,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1903.0,1816.7,86.29999999999995,2.837321437357519
+2012,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2012,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,19473.8,18590.9,882.8999999999978,29.034908148614214
+2012,Country-specific tourism characteristic services,Other tourism services,Final,1712.7,1635.0,77.70000000000005,2.553589293621767
+2013,Accommodation services,Accommodation,Final,19829.3,19829.3,0.0,27.026662341521124
+2013,Food and beverage serving services,Food & beverage,Final,8590.9,8180.4,410.5,11.709104885688038
+2013,Passenger transport services,Passenger transport,Final,17595.8,17023.6,572.2000000000007,23.982477708690546
+2013,Travel agencies and other reservation services,Travel agencies,Final,2474.2,2356.0,118.19999999999982,3.372250556771624
+2013,"Cultural, sports and recreational services","Culture, sport & recreation",Final,2130.5,2028.7,101.79999999999995,2.9037991315180447
+2013,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2013,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,20755.6,19763.9,991.6999999999971,28.28917777711144
+2013,Country-specific tourism characteristic services,Other tourism services,Final,1993.1,1897.9,95.19999999999982,2.716527598699185
+2014,Accommodation services,Accommodation,Final,21815.6,21815.6,0.0,27.243652584610352
+2014,Food and beverage serving services,Food & beverage,Final,10845.9,10439.8,406.10000000000036,13.544524632255147
+2014,Passenger transport services,Passenger transport,Final,17868.7,17428.5,440.2000000000007,22.31470392465149
+2014,Travel agencies and other reservation services,Travel agencies,Final,2767.6,2664.0,103.59999999999991,3.4562209104112473
+2014,"Cultural, sports and recreational services","Culture, sport & recreation",Final,1720.4,1656.0,64.40000000000009,2.148461647012397
+2014,Retail sale of automotive fuel,Automotive fuel,Final,,,,
+2014,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,22439.7,21599.6,840.1000000000022,28.023038142562246
+2014,Country-specific tourism characteristic services,Other tourism services,Final,2618.0,2520.0,98.0,3.2693981584971263
+2015,Accommodation services,Accommodation,Final,17656.4,17656.4,0.0,23.6561732960331
+2015,Food and beverage serving services,Food & beverage,Final,10106.2,9727.4,378.8000000000011,13.5403603545666
+2015,Passenger transport services,Passenger transport,Final,13362.5,12952.3,410.2000000000007,17.903174807335713
+2015,Travel agencies and other reservation services,Travel agencies,Final,4165.0,4008.9,156.0999999999999,5.580297330032048
+2015,"Cultural, sports and recreational services","Culture, sport & recreation",Final,2200.2,2117.7,82.5,2.947843982121611
+2015,Retail sale of automotive fuel,Automotive fuel,Final,646.3,622.1,24.199999999999932,0.8659174464345047
+2015,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,23827.5,22934.4,893.0999999999985,31.924258014727158
+2015,Country-specific tourism characteristic services,Other tourism services,Final,2673.5,2573.3,100.19999999999982,3.581974768749263
+2016,Accommodation services,Accommodation,Final,20142.5,20142.5,0.0,24.678448121656754
+2016,Food and beverage serving services,Food & beverage,Final,10602.9,10190.2,412.6999999999989,12.990597869634573
+2016,Passenger transport services,Passenger transport,Final,14476.1,14011.7,464.39999999999964,17.736015035567352
+2016,Travel agencies and other reservation services,Travel agencies,Final,4612.8,4433.3,179.5,5.651569839671256
+2016,"Cultural, sports and recreational services","Culture, sport & recreation",Final,2424.1,2329.8,94.29999999999973,2.9699901249451726
+2016,Retail sale of automotive fuel,Automotive fuel,Final,657.7,632.1,25.600000000000023,0.8058093746860444
+2016,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,25920.9,24912.0,1008.9000000000015,31.75810281328795
+2016,Country-specific tourism characteristic services,Other tourism services,Final,2782.8,2674.4,108.40000000000009,3.409466820550896
+2017,Accommodation services,Accommodation,Final,21034.2,21034.2,0.0,24.535201508911044
+2017,Food and beverage serving services,Food & beverage,Final,11446.0,10928.0,518.0,13.35110992911524
+2017,Passenger transport services,Passenger transport,Final,14850.5,14297.4,553.1000000000004,17.322266119371474
+2017,Travel agencies and other reservation services,Travel agencies,Final,4217.0,4026.1,190.9000000000001,4.9188913656368145
+2017,"Cultural, sports and recreational services","Culture, sport & recreation",Final,2555.6,2439.9,115.69999999999982,2.9809624790186016
+2017,Retail sale of automotive fuel,Automotive fuel,Final,602.4,575.2,27.199999999999932,0.7026654395683227
+2017,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,28141.7,26868.0,1273.7000000000007,32.82569721231718
+2017,Country-specific tourism characteristic services,Other tourism services,Final,2883.3,2752.8,130.5,3.3632059460613295
+2018,Accommodation services,Accommodation,Final,21622.8,21622.8,0.0,24.6603651359908
+2018,Food and beverage serving services,Food & beverage,Final,11784.7,11274.1,510.60000000000036,13.44021149056139
+2018,Passenger transport services,Passenger transport,Final,15188.0,14639.4,548.6000000000004,17.321606160415318
+2018,Travel agencies and other reservation services,Travel agencies,Final,3869.6,3702.0,167.5999999999999,4.413200368603049
+2018,"Cultural, sports and recreational services","Culture, sport & recreation",Final,2366.3,2263.8,102.5,2.698717188398128
+2018,Retail sale of automotive fuel,Automotive fuel,Final,615.6,589.0,26.600000000000023,0.702079322646278
+2018,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,29373.7,28101.2,1272.5,33.50010948605422
+2018,Country-specific tourism characteristic services,Other tourism services,Final,2861.7,2737.7,124.0,3.263710847330821
+2019,Accommodation services,Accommodation,Final,22007.3,22007.3,0.0,24.610913108680407
+2019,Food and beverage serving services,Food & beverage,Final,12019.2,11517.1,502.10000000000036,13.441153019036935
+2019,Passenger transport services,Passenger transport,Final,16023.7,15456.2,567.5,17.91941257580722
+2019,Travel agencies and other reservation services,Travel agencies,Final,4047.1,3878.0,169.0999999999999,4.5258994261967835
+2019,"Cultural, sports and recreational services","Culture, sport & recreation",Final,2526.7,2421.2,105.5,2.8256257765242796
+2019,Retail sale of automotive fuel,Automotive fuel,Final,467.2,447.7,19.5,0.522472934179817
+2019,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,29924.4,28674.2,1250.2000000000007,33.464659827847846
+2019,Country-specific tourism characteristic services,Other tourism services,Final,2405.3,2304.8,100.5,2.6898633317266993
+2020,Accommodation services,Accommodation,Final,3144.0,3144.0,0.0,22.959463110773566
+2020,Food and beverage serving services,Food & beverage,Final,2011.2,1907.2,104.0,14.687045867807825
+2020,Passenger transport services,Passenger transport,Final,2413.0,2297.3,115.69999999999982,17.621241884954394
+2020,Travel agencies and other reservation services,Travel agencies,Final,582.5,552.4,30.100000000000023,4.25378093575878
+2020,"Cultural, sports and recreational services","Culture, sport & recreation",Final,395.1,374.7,20.400000000000034,2.885268408100075
+2020,Retail sale of automotive fuel,Automotive fuel,Final,24.0,22.8,1.1999999999999993,0.1752630771814776
+2020,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,4717.9,4473.9,244.0,34.45306965977055
+2020,Country-specific tourism characteristic services,Other tourism services,Final,406.0,385.0,21.0,2.9648670556533294
+2021,Accommodation services,Accommodation,Final,64.8,,,13.757961783439491
+2021,Food and beverage serving services,Food & beverage,Final,78.6,,,16.687898089171973
+2021,Passenger transport services,Passenger transport,Final,178.0,,,37.79193205944799
+2021,Travel agencies and other reservation services,Travel agencies,Final,0.5,,,0.10615711252653928
+2021,"Cultural, sports and recreational services","Culture, sport & recreation",Final,9.8,,,2.0806794055201703
+2021,Retail sale of automotive fuel,Automotive fuel,Final,0.1,,,0.021231422505307858
+2021,Country-specific tourism characteristic goods,Shopping (tourism goods),Final,44.4,,,9.426751592356688
+2021,Country-specific tourism characteristic services,Other tourism services,Final,94.8,,,20.127388535031844
+2022,Accommodation services,Accommodation,Preliminary,4914.1,,,14.696549640967667
+2022,Food and beverage serving services,Food & beverage,Preliminary,5603.5,,,16.758331314617596
+2022,Passenger transport services,Passenger transport,Preliminary,7161.4,,,21.41752723770901
+2022,Travel agencies and other reservation services,Travel agencies,Preliminary,740.8,,,2.215503138729136
+2022,"Cultural, sports and recreational services","Culture, sport & recreation",Preliminary,1755.9,,,5.251352539544399
+2022,Retail sale of automotive fuel,Automotive fuel,Preliminary,325.9,,,0.9746658651617515
+2022,Country-specific tourism characteristic goods,Shopping (tourism goods),Preliminary,11289.5,,,33.76339455275727
+2022,Country-specific tourism characteristic services,Other tourism services,Preliminary,1646.0,,,4.922675710513173

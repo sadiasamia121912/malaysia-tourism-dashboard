@@ -1,0 +1,172 @@
+{
+  "top10_change_2025_vs_2024": {
+    "Japan": 14.0,
+    "Australia": 10.3,
+    "South Korea": -0.4,
+    "Philippines": 6.8,
+    "Brunei": -9.0,
+    "India": 12.2,
+    "Thailand": 11.8,
+    "Indonesia": 3.0,
+    "China": 25.7,
+    "Singapore": 11.0
+  },
+  "total_change_2025_vs_2024": 10.4,
+  "hist": {
+    "median": 1167.5,
+    "n_100k_plus": 23,
+    "share_100k_plus": 96.4,
+    "n_under_1000": 108
+  },
+  "box_month_medians": {
+    "Jan": 3196023,
+    "Feb": 2951020,
+    "Mar": 3366233,
+    "Apr": 3181060,
+    "May": 3438335,
+    "Jun": 3653976,
+    "Jul": 3571282,
+    "Aug": 3788814,
+    "Sep": 3326481,
+    "Oct": 3099807,
+    "Nov": 3296189,
+    "Dec": 3909203
+  },
+  "growth_fastest": {
+    "Myanmar": 39.1,
+    "Turkey": 33.5,
+    "Poland": 31.2,
+    "Spain": 27.2,
+    "China": 25.7
+  },
+  "growth_slowest": {
+    "Iran": -20.2,
+    "Morocco": -17.7,
+    "Saudi Arabia": -13.2,
+    "Brunei": -9.0,
+    "Vietnam": -7.8
+  },
+  "n_growth_markets": 47,
+  "n_markets_growing": 40,
+  "region_share_2025": {
+    "ASEAN": 71.7,
+    "East Asia": 14.6,
+    "South Asia": 5.9,
+    "Europe & rest of world": 4.4,
+    "Oceania": 1.3,
+    "Americas": 1.2,
+    "Middle East & N. Africa": 0.8
+  },
+  "spend_share_2019": {
+    "Shopping (tourism goods)": 33.5,
+    "Accommodation": 24.6,
+    "Passenger transport": 17.9,
+    "Food & beverage": 13.4,
+    "Travel agencies": 4.5,
+    "Culture, sport & recreation": 2.8,
+    "Other tourism services": 2.7,
+    "Automotive fuel": 0.5
+  },
+  "spend_share_2022": {
+    "Shopping (tourism goods)": 33.8,
+    "Passenger transport": 21.4,
+    "Food & beverage": 16.8,
+    "Accommodation": 14.7,
+    "Culture, sport & recreation": 5.3,
+    "Other tourism services": 4.9,
+    "Travel agencies": 2.2,
+    "Automotive fuel": 1.0
+  },
+  "spend_total": {
+    "2000": 18.8,
+    "2001": 25.8,
+    "2002": 27.0,
+    "2003": 22.1,
+    "2004": 30.7,
+    "2005": 33.1,
+    "2006": 37.6,
+    "2007": 47.4,
+    "2008": 50.2,
+    "2009": 55.0,
+    "2010": 63.1,
+    "2011": 65.3,
+    "2012": 67.1,
+    "2013": 73.4,
+    "2014": 80.1,
+    "2015": 74.6,
+    "2016": 81.6,
+    "2017": 85.7,
+    "2018": 87.7,
+    "2019": 89.4,
+    "2020": 13.7,
+    "2021": 0.5,
+    "2022": 33.4
+  },
+  "spend_cagr_2000_2019": 8.6,
+  "spend_2022_vs_2019_pct": -62.6,
+  "receipts_per_tourist": {
+    "2015": 2687.0,
+    "2016": 3180.0,
+    "2017": 3166.0,
+    "2018": 3257.0,
+    "2019": 3300.0,
+    "2020": 2934.0
+  },
+  "gateway_pct_2025": {
+    "Singapore": {
+      "Johor": 94.5
+    },
+    "China": {
+      "Johor": 28.3,
+      "Selangor": 56.5,
+      "Pulau Pinang": 6.5,
+      "Sabah": 6.9
+    },
+    "Indonesia": {
+      "Johor": 31.2,
+      "Selangor": 38.1,
+      "Sarawak": 13.4,
+      "Pulau Pinang": 11.2,
+      "Other": 3.2
+    },
+    "Thailand": {
+      "Johor": 4.0,
+      "Selangor": 6.1,
+      "Kedah": 25.4,
+      "Perlis": 32.6,
+      "Kelantan": 25.6,
+      "Perak": 4.6
+    },
+    "India": {
+      "Johor": 37.9,
+      "Selangor": 52.3,
+      "Pulau Pinang": 3.6,
+      "Kedah": 4.0
+    },
+    "Brunei": {
+      "Selangor": 3.9,
+      "Sarawak": 93.7
+    },
+    "Philippines": {
+      "Johor": 55.2,
+      "Selangor": 32.1,
+      "Sarawak": 5.3
+    },
+    "South Korea": {
+      "Johor": 29.8,
+      "Selangor": 36.0,
+      "Pulau Pinang": 3.6,
+      "Sabah": 29.4
+    },
+    "Australia": {
+      "Johor": 15.5,
+      "Selangor": 71.5,
+      "Pulau Pinang": 7.7
+    },
+    "Japan": {
+      "Johor": 22.3,
+      "Selangor": 69.1,
+      "Pulau Pinang": 5.0
+    }
+  }
+}

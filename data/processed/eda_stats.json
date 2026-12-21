@@ -1,0 +1,458 @@
+{
+  "descriptive": [
+    {
+      "variable": "National monthly arrivals, Jan 2020 - Sep 2026",
+      "n": 81,
+      "mean": 2073683.21,
+      "median": 2416296.0,
+      "std": 1501490.89,
+      "min": 14282.0,
+      "q1": 68753.0,
+      "q3": 3473093.0,
+      "max": 4077583.0,
+      "iqr": 3404340.0,
+      "cv_pct": 72.41,
+      "skewness": -0.35,
+      "kurtosis": -1.5
+    },
+    {
+      "variable": "National monthly arrivals, visa-free era (Dec 2023 - Sep 2026)",
+      "n": 34,
+      "mean": 3495278.32,
+      "median": 3537500.5,
+      "std": 341717.97,
+      "min": 2573413.0,
+      "q1": 3263993.0,
+      "q3": 3784098.75,
+      "max": 4077583.0,
+      "iqr": 520105.75,
+      "cv_pct": 9.78,
+      "skewness": -0.73,
+      "kurtosis": 0.18
+    },
+    {
+      "variable": "National monthly arrivals, border closure (Mar 2020 - Mar 2022)",
+      "n": 24,
+      "mean": 37288.33,
+      "median": 32483.5,
+      "std": 20916.35,
+      "min": 14282.0,
+      "q1": 22722.25,
+      "q3": 39503.75,
+      "max": 92455.0,
+      "iqr": 16781.5,
+      "cv_pct": 56.09,
+      "skewness": 1.31,
+      "kurtosis": 0.84
+    },
+    {
+      "variable": "Arrivals per nationality per month, 2025",
+      "n": 2712,
+      "mean": 15911.64,
+      "median": 91.0,
+      "std": 122673.62,
+      "min": 0.0,
+      "q1": 11.0,
+      "q3": 1215.25,
+      "max": 2070239.0,
+      "iqr": 1204.25,
+      "cv_pct": 770.97,
+      "skewness": 12.87,
+      "kurtosis": 179.29
+    },
+    {
+      "variable": "Annual arrivals per nationality, 2025",
+      "n": 226,
+      "mean": 190939.7,
+      "median": 1167.5,
+      "std": 1467105.68,
+      "min": 0.0,
+      "q1": 151.25,
+      "q3": 15372.75,
+      "max": 20851066.0,
+      "iqr": 15221.5,
+      "cv_pct": 768.36,
+      "skewness": 12.72,
+      "kurtosis": 173.37
+    },
+    {
+      "variable": "Arrivals per state of entry per month, 2025",
+      "n": 165,
+      "mean": 261529.53,
+      "median": 57790.0,
+      "std": 559430.32,
+      "min": 4.0,
+      "q1": 5363.0,
+      "q3": 133937.0,
+      "max": 2379287.0,
+      "iqr": 128574.0,
+      "cv_pct": 213.91,
+      "skewness": 2.65,
+      "kurtosis": 5.84
+    },
+    {
+      "variable": "Female share of monthly arrivals (%)",
+      "n": 81,
+      "mean": 34.6,
+      "median": 44.32,
+      "std": 16.01,
+      "min": 4.04,
+      "q1": 18.84,
+      "q3": 45.64,
+      "max": 47.29,
+      "iqr": 26.8,
+      "cv_pct": 46.27,
+      "skewness": -0.94,
+      "kurtosis": -0.96
+    },
+    {
+      "variable": "Annual inbound visitor spending 2000-2019 (RM mn)",
+      "n": 20,
+      "mean": 55784.02,
+      "median": 59039.1,
+      "std": 24114.6,
+      "min": 18756.6,
+      "q1": 32496.8,
+      "q3": 75997.18,
+      "max": 89420.9,
+      "iqr": 43500.38,
+      "cv_pct": 43.23,
+      "skewness": -0.12,
+      "kurtosis": -1.43
+    },
+    {
+      "variable": "Receipts per tourist 2015-2020 (RM)",
+      "n": 6,
+      "mean": 3087.55,
+      "median": 3173.42,
+      "std": 233.55,
+      "min": 2687.26,
+      "q1": 2991.99,
+      "q3": 3237.82,
+      "max": 3300.42,
+      "iqr": 245.83,
+      "cv_pct": 7.56,
+      "skewness": -0.89,
+      "kurtosis": -0.64
+    }
+  ],
+  "annual_arrivals": {
+    "2020": 6172008,
+    "2021": 470559,
+    "2022": 15148512,
+    "2023": 30515304,
+    "2024": 39104558,
+    "2025": 43152373,
+    "2026": 33405026
+  },
+  "peak_month": [
+    "Dec 2025",
+    4077583
+  ],
+  "low_month": [
+    "May 2020",
+    14282
+  ],
+  "jan2020": 2923053,
+  "first_month_above_jan2020": "Dec 2023",
+  "ytd_2026_vs_2025_pct": 3.7,
+  "freq_size_class_2025": [
+    {
+      "size_class": "0",
+      "nationality_months": 355,
+      "pct": 13.1
+    },
+    {
+      "size_class": "1-99",
+      "nationality_months": 1036,
+      "pct": 38.2
+    },
+    {
+      "size_class": "100-999",
+      "nationality_months": 585,
+      "pct": 21.6
+    },
+    {
+      "size_class": "1k-9.9k",
+      "nationality_months": 491,
+      "pct": 18.1
+    },
+    {
+      "size_class": "10k-99.9k",
+      "nationality_months": 173,
+      "pct": 6.4
+    },
+    {
+      "size_class": "100k+",
+      "nationality_months": 72,
+      "pct": 2.7
+    }
+  ],
+  "freq_region_2025": [
+    {
+      "region": "ASEAN",
+      "nationalities": 9,
+      "arrivals": 30956339,
+      "arrivals_pct": 71.7
+    },
+    {
+      "region": "East Asia",
+      "nationalities": 7,
+      "arrivals": 6280181,
+      "arrivals_pct": 14.6
+    },
+    {
+      "region": "South Asia",
+      "nationalities": 8,
+      "arrivals": 2565629,
+      "arrivals_pct": 5.9
+    },
+    {
+      "region": "Europe & rest of world",
+      "nationalities": 169,
+      "arrivals": 1919964,
+      "arrivals_pct": 4.4
+    },
+    {
+      "region": "Oceania",
+      "nationalities": 4,
+      "arrivals": 566671,
+      "arrivals_pct": 1.3
+    },
+    {
+      "region": "Americas",
+      "nationalities": 8,
+      "arrivals": 503329,
+      "arrivals_pct": 1.2
+    },
+    {
+      "region": "Middle East & N. Africa",
+      "nationalities": 20,
+      "arrivals": 359392,
+      "arrivals_pct": 0.8
+    },
+    {
+      "region": "Unknown",
+      "nationalities": 1,
+      "arrivals": 868,
+      "arrivals_pct": 0.0
+    }
+  ],
+  "freq_state_2025": [
+    {
+      "soe": "Johor",
+      "arrivals": 24995915,
+      "pct": 57.9,
+      "cum_pct": 57.9
+    },
+    {
+      "soe": "Selangor",
+      "arrivals": 10506791,
+      "pct": 24.3,
+      "cum_pct": 82.2
+    },
+    {
+      "soe": "Sarawak",
+      "arrivals": 2308648,
+      "pct": 5.3,
+      "cum_pct": 87.5
+    },
+    {
+      "soe": "Pulau Pinang",
+      "arrivals": 1616301,
+      "pct": 3.7,
+      "cum_pct": 91.2
+    },
+    {
+      "soe": "Kedah",
+      "arrivals": 1028279,
+      "pct": 2.4,
+      "cum_pct": 93.6
+    },
+    {
+      "soe": "Perlis",
+      "arrivals": 897864,
+      "pct": 2.1,
+      "cum_pct": 95.7
+    },
+    {
+      "soe": "Sabah",
+      "arrivals": 708296,
+      "pct": 1.6,
+      "cum_pct": 97.3
+    },
+    {
+      "soe": "Kelantan",
+      "arrivals": 679355,
+      "pct": 1.6,
+      "cum_pct": 98.9
+    },
+    {
+      "soe": "Perak",
+      "arrivals": 220428,
+      "pct": 0.5,
+      "cum_pct": 99.4
+    },
+    {
+      "soe": "Negeri Sembilan",
+      "arrivals": 92535,
+      "pct": 0.2,
+      "cum_pct": 99.6
+    },
+    {
+      "soe": "Melaka",
+      "arrivals": 68526,
+      "pct": 0.2,
+      "cum_pct": 99.8
+    },
+    {
+      "soe": "W.P. Labuan",
+      "arrivals": 20001,
+      "pct": 0.0,
+      "cum_pct": 99.8
+    },
+    {
+      "soe": "Pahang",
+      "arrivals": 9337,
+      "pct": 0.0,
+      "cum_pct": 99.8
+    },
+    {
+      "soe": "Terengganu",
+      "arrivals": 97,
+      "pct": 0.0,
+      "cum_pct": 99.8
+    }
+  ],
+  "top10_markets_2025": {
+    "Singapore": 20851066,
+    "China": 4767725,
+    "Indonesia": 4529201,
+    "Thailand": 2595015,
+    "India": 1701944,
+    "Brunei": 1570025,
+    "Philippines": 667660,
+    "South Korea": 572640,
+    "Australia": 498687,
+    "Japan": 474387
+  },
+  "top1_share_2025": 48.3,
+  "top5_share_2025": 79.8,
+  "top10_share_2025": 88.6,
+  "markets_for_90pct": 12,
+  "hhi_markets_2025": 2645,
+  "distribution": {
+    "raw_skew": 11.99,
+    "raw_kurtosis": 155.4,
+    "log_skew": 0.38,
+    "log_kurtosis": -0.15,
+    "shapiro_W_log": 0.984,
+    "shapiro_p_log": 2.1624969978756624e-14,
+    "zero_cells_2025": 355,
+    "median_cell_2025": 91.0,
+    "mean_cell_2025": 15912.0
+  },
+  "state_median_monthly_2024_26": {
+    "Johor": 2075906,
+    "Selangor": 852214,
+    "Sarawak": 189316,
+    "Pulau Pinang": 124257,
+    "Kedah": 84435,
+    "Perlis": 69150,
+    "Sabah": 57672,
+    "Kelantan": 52929,
+    "Perak": 18456,
+    "Negeri Sembilan": 7399,
+    "Melaka": 4937,
+    "W.P. Labuan": 1595,
+    "Pahang": 794,
+    "Terengganu": 13
+  },
+  "box_by_year": {
+    "2020": {
+      "median": 22695,
+      "iqr": 269654
+    },
+    "2021": {
+      "median": 35650,
+      "iqr": 6607
+    },
+    "2022": {
+      "median": 1544491,
+      "iqr": 1454098
+    },
+    "2023": {
+      "median": 2536287,
+      "iqr": 344018
+    },
+    "2024": {
+      "median": 3240966,
+      "iqr": 463241
+    },
+    "2025": {
+      "median": 3546714,
+      "iqr": 369075
+    },
+    "2026": {
+      "median": 3677800,
+      "iqr": 192043
+    }
+  },
+  "scatter_jan": {
+    "n_markets": 59,
+    "pearson_log": 0.968,
+    "p": 6.109741707212961e-36,
+    "above_line": 42,
+    "biggest_gain": {
+      "Turkey": 3.56,
+      "Maldives": 3.26,
+      "Poland": 2.58,
+      "Uzbekistan": 2.07,
+      "Spain": 1.82
+    },
+    "biggest_loss": {
+      "Saudi Arabia": 0.25,
+      "Iran": 0.38,
+      "Yemen": 0.62,
+      "Jordan": 0.74,
+      "Nepal": 0.75
+    }
+  },
+  "scatter_receipts": {
+    "pearson_2015_2020": 0.98,
+    "p": 0.0006,
+    "pearson_2015_2019": 0.546,
+    "p_2015_2019": 0.341
+  },
+  "corr_markets": {
+    "window": "Jan 2023 - Sep 2026 (45 months)",
+    "strongest": {
+      "Singapore ~ China": 0.7,
+      "India ~ Philippines": 0.82,
+      "Singapore ~ India": 0.83,
+      "Singapore ~ Philippines": 0.86
+    },
+    "weakest": {
+      "Singapore ~ South Korea": -0.01,
+      "Singapore ~ Thailand": 0.01,
+      "Philippines ~ South Korea": 0.04,
+      "India ~ South Korea": 0.06
+    },
+    "with_total": {
+      "Singapore": 0.94,
+      "China": 0.86,
+      "Indonesia": 0.66,
+      "Thailand": 0.17,
+      "India": 0.85,
+      "Brunei": 0.55,
+      "Philippines": 0.84,
+      "South Korea": 0.25
+    }
+  },
+  "corr_spending_growth_mean": 0.44,
+  "spearman_size_vs_female_share": {
+    "rho": 0.22,
+    "p": 0.241,
+    "n": 30
+  }
+}
