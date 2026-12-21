@@ -50,8 +50,8 @@ add(("p", "Tourism is one of Malaysia's largest foreign exchange earners. RM89.4
 add(("p", "In this project we use real and public tourism data, clean and validate it, use exploratory data analysis "
           "(EDA) to explore it and create an interactive dashboard so that a planner can answer specific questions "
           "within just a few clicks. The topic area is Tourism: tourist arrivals and spending, from four "
-          "perspectives: origin (source markets), destination (states of entry), time (seasonality) and travel "
-          "purposes (tourist expenditures)."))
+          "perspectives: origin (source markets), destination (states of entry), time (seasonality) and spending "
+          "(tourist expenditures)."))
 add(("sub", "Objectives", "1.1"))
 add(("ol", [
     "To choose real world tourism data sets that have a large enough number of records and variables and to "
@@ -230,7 +230,7 @@ add(("tab", "5", "This table shows the results from the data-quality investigati
 add(("p", "**Processing.** We cleaned the dates and replaced country ISO-3 codes with the corresponding full names, then "
           "divided the countries into 7 regions. Every month was marked as being in one of four policy phases: "
           "before border closure, during border closure, post-border reopening, or during the visa-free period. We "
-          "then computed various statistics including annual growth rates, 12 month rolling totals, proportion of "
+          "then computed various statistics including year-on-year growth rates, 12 month rolling totals, proportion of "
           "women, product spending proportions, and revenue generated per tourist."))
 add(("p", "**Cross Check.** The total for the country was found to be the sum of all nationalities as well as the sum "
           "of all states of entry for every month, with the largest discrepancy being 0 in either case. Tourism "
@@ -289,7 +289,7 @@ add(("sub", "Scatter plots", "5.5"))
 add(("fig", "eda4_scatter.png", "4", "(a) Arrivals by market, January 2020 and 2026. (b) Tourists and receipts, 2015 "
                                      "to 2020.", 1.0, None))
 add(("p", "Of the 59 markets, 42 had more arrivals in January 2026 than in January 2020. Using a log scale to plot "
-          "each market's arrivals, very little change is seen from one January to the next (r = 0.968). The one "
+          "each market's arrivals, each market's size is very similar from one January to the next (r = 0.968). The one "
           "exception is Saudi Arabia in the Middle East, whose arrivals in January 2026 were 0.25 times the January "
           "2020 total. From panel (b) it can be seen there is a very high correlation (r = 0.98) between tourists "
           "and receipts from 2015 to 2020. Almost all of this correlation is due to the point for 2020. Removing "
@@ -615,7 +615,7 @@ add(("ol", [
 add(("sec", "Conclusion", "10"))
 add(("p", "For the project, we did all five stages: Stage A is for dataset collection (of five public datasets). For "
           "Stage B, we investigated six kinds of data-quality problems. For Stage C, we had to apply the seven EDA "
-          "methods and we observed a market that has log-normal data, is highly concentrated, and has a market cycle. "
+          "methods and we observed a market that has log-normal data, is highly concentrated, and has a seasonal cycle. "
           "For Stage D, we designed ten data visualizations. Finally, in Stage E, we created a dashboard with 13 data "
           "visualizations, 10 filters, and an interactivity that passed all of the tests we designed for it."))
 add(("p", "For this part of the project, we created a tourism data dashboard that analyzes 130,000+ records to find "
@@ -706,7 +706,7 @@ add(("p", "**To reproduce everything:** install Python 3 with pandas, numpy, sci
 add(("app", "Planned User Evaluation (System Usability Scale)", "B"))
 add(("p", "In our Section 8 evaluation, we provide some initial analysis, but this is only the beginning. Next, we'll "
           "ask a small group of 5-10 people (students or staff) to perform tasks Q1-Q6 on the dashboard, and then "
-          "rank the Table B1 statements on a scale of 1-5 (strongly disagree to strongly agree). The System Usability "
+          "rate each of the Table B1 statements on a scale of 1-5 (strongly disagree to strongly agree). The System Usability "
           "Scale (SUS) formula uses a score range of 0-100 and a score above 68 is above average. The score formula "
           "is 2.5 times the sum of the scores of the odd numbered statements (each statement score minus one) plus "
           "the sum of the scores of the even numbered statements (5 minus each statement score) (Brooke, 1996), as "
