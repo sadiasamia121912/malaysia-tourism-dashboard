@@ -37,6 +37,14 @@
   .kpi .sub { font-size:11.5px; color:var(--text2); margin-top:2px; }
   .insight { background:#eef5fd; border:1px solid #cce3fd; border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:13.5px; line-height:1.45; }
   .insight b { color:var(--navy); }
+  .finds-h { font-size:11px; color:var(--text2); text-transform:uppercase; letter-spacing:.6px; margin:0 0 6px; font-weight:bold; }
+  .finds { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:14px; }
+  .find { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px;
+          padding:9px 13px; font-size:12.5px; line-height:1.45; color:var(--text2); }
+  .find b { display:block; font-size:13.5px; color:var(--navy); margin-bottom:3px; line-height:1.35; }
+  .about details { margin:8px 0 4px; }
+  .about summary { cursor:pointer; color:var(--accent); font-size:13px; }
+  .about td.n { text-align:right; white-space:nowrap; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:11px 14px 4px; min-width:0; }
   .card.wide { grid-column:1 / -1; }
@@ -51,7 +59,9 @@
   .about th { background:#eef5fd; }
   footer { font-size:11.5px; color:var(--text2); padding:4px 28px 22px; }
   .up { color:var(--up); } .down { color:var(--down); }
-  @media (max-width:1050px) { .grid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:1050px) { .grid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2, 1fr); } .finds { grid-template-columns:1fr; } }
+  @media (max-width:640px) { header, .filters, main, footer { padding-left:16px; padding-right:16px; } .about { padding:6px 14px 14px; overflow-x:auto; }
+                             .filters { position:static; } .chip { margin-left:0; text-align:left; } }
 </style>
 <script>/*__PLOTLY__*/</script>
 </head>
@@ -101,6 +111,8 @@
       <div class="kpi"><div class="lab">Largest market · gateway</div><div class="val" id="kTop" style="font-size:19px">–</div><div class="sub" id="kTopSub"></div></div>
     </section>
     <div class="insight" id="insight" aria-live="polite"></div>
+    <p class="finds-h">What stands out</p>
+    <section class="finds" id="fOverview" aria-label="Key findings for the selection" aria-live="polite"></section>
     <section class="grid">
       <div class="card wide">
         <h2>How have monthly foreign arrivals changed?</h2>
@@ -122,6 +134,8 @@
 
   <!-- ======================= 2 MARKETS & GATEWAYS -->
   <section class="tab" id="tab-markets" role="tabpanel" hidden>
+    <p class="finds-h">What stands out</p>
+    <section class="finds" id="fMarkets" aria-label="Key findings for the selection" aria-live="polite"></section>
     <section class="grid">
       <div class="card">
         <h2>Through which states do visitors enter?</h2>
@@ -148,6 +162,8 @@
 
   <!-- ======================= 3 SEASONALITY & DISTRIBUTION -->
   <section class="tab" id="tab-season" role="tabpanel" hidden>
+    <p class="finds-h">What stands out</p>
+    <section class="finds" id="fSeason" aria-label="Key findings for the selection" aria-live="polite"></section>
     <section class="grid">
       <div class="card wide">
         <h2>When in the year do visitors arrive?</h2>
@@ -177,6 +193,8 @@
       <div class="kpi"><div class="lab">Receipts per tourist</div><div class="val" id="sPer">–</div><div class="sub" id="sPerSub"></div></div>
     </section>
     <div class="insight" id="sInsight"></div>
+    <p class="finds-h">What stands out</p>
+    <section class="finds" id="fSpending" aria-label="Key findings for the selection" aria-live="polite"></section>
     <section class="grid">
       <div class="card wide">
         <h2>What do inbound visitors spend on, year by year?</h2>
@@ -207,6 +225,7 @@
         <li><b>Click</b> a market bar, region slice, state bar or growth bubble to filter. <b>Drag</b> across the trend chart to set the date range. <b>Reset</b> restores everything.</li>
         <li><b>Download CSV</b> exports the monthly numbers behind the current selection.</li>
         <li>A selection can be bookmarked: the address bar keeps it, e.g. <code>#tab=markets&amp;from=2023-12&amp;market=CHN</code>.</li>
+        <li><b>What stands out</b> cards on pages 1–4 are recalculated from the current selection, so they always describe what the filters show.</li>
       </ul>
       <h2>Data sources</h2>
       <table>
@@ -224,6 +243,25 @@
         <li>Spending is in current RM (not adjusted for inflation). Automotive fuel was not measured before 2015.</li>
         <li>The obsolete code ZAR (Zaire) was merged into COD (DR Congo) during cleaning.</li>
       </ul>
+      <h2>Data quality checks</h2>
+      <p>Every source file was checked before use for missing values, inconsistent formats, duplicates, incorrect values, invalid observations and outliers. Real events (the 2020 border closure, the 2022 reopening, festive peaks, SARS and COVID-19) were <b>flagged and kept</b>, not removed.</p>
+      <!--__QUALITY__-->
+      <h2>Where each project requirement is met</h2>
+      <table>
+        <tr><th>Requirement</th><th>Where to find it in this dashboard</th></tr>
+        <tr><td>At least five charts</td><td>13 interactive charts: 3 on page 1, 4 on page 2, 3 on page 3 and 3 on page 4</td></tr>
+        <tr><td>At least two working filters</td><td>Pages 1–3: From, To, Region, Source market, Gateway state, Visitor sex. Page 4: From year, To year, Show as, Products. Plus click-to-filter on four charts and drag-to-zoom on the trend</td></tr>
+        <tr><td>Labels and legends</td><td>Every chart has a question as its title, a usage hint, axis titles with units, and a legend or colour key</td></tr>
+        <tr><td>Meaningful layout</td><td>Pages 1 and 4 run KPIs → summary sentence → What stands out → charts; pages 2 and 3 open with What stands out, then the charts. Overview first, detail below</td></tr>
+        <tr><td>Navigation</td><td>Five numbered tabs; the address bar keeps the selection so a view can be bookmarked or shared</td></tr>
+        <tr><td>Descriptive statistics</td><td>KPI cards on pages 1 and 4 (totals, averages, growth, shares)</td></tr>
+        <tr><td>Frequency and distribution</td><td>Page 3: box plot by calendar month and histogram of arrivals per nationality</td></tr>
+        <tr><td>Trends and seasonality</td><td>Page 1 trend with policy events; page 3 calendar heatmap; page 4 spending by year</td></tr>
+        <tr><td>Relationships</td><td>Page 2: size vs growth bubble chart and market-to-gateway sankey; page 4: tourists vs receipts</td></tr>
+        <tr><td>Data quality and pre-processing</td><td>This page: Data quality checks</td></tr>
+        <tr><td>Interpretation of findings</td><td>Summary sentence on pages 1 and 4; What stands out cards on pages 1–4. Both update with every filter change</td></tr>
+        <tr><td>Data export</td><td>Download CSV on pages 1–3</td></tr>
+      </table>
     </div>
   </section>
 </main>
@@ -327,6 +365,7 @@ function aggregate(s) {
   const nM = D.months.length, vi = VAL[s.sex];
   const monthly = new Array(nM).fill(0), mMale = new Array(nM).fill(0), mFem = new Array(nM).fill(0);
   const byC = new Map(), byCall = new Map(), byCprev = new Map(), byS = new Map(), flow = new Map(), byR = new Map();
+  const byCF = new Map(), byCM = new Map();   // recorded female / male arrivals per market (for the gender finding)
   const n = s.b - s.a + 1, pa = s.a - 12;   // year-on-year comparison window: same months, 12 months earlier
   for (const r of D.rows) {
     const c = D.countries[r[1]];
@@ -341,12 +380,13 @@ function aggregate(s) {
     if (pa >= 0 && r[0] >= pa && r[0] <= s.b - 12) byCprev.set(r[1], (byCprev.get(r[1]) || 0) + v);
     if (r[0] < s.a || r[0] > s.b) continue;
     byC.set(r[1], (byC.get(r[1]) || 0) + v);
+    byCF.set(r[1], (byCF.get(r[1]) || 0) + r[5]); byCM.set(r[1], (byCM.get(r[1]) || 0) + r[4]);
     byS.set(r[2], (byS.get(r[2]) || 0) + v);
     byR.set(c.region, (byR.get(c.region) || 0) + v);
     const k = r[1] + "|" + r[2]; flow.set(k, (flow.get(k) || 0) + v);
   }
   const sum = (arr, x, y) => arr.slice(x, y + 1).reduce((p, q) => p + q, 0);
-  return {monthly, mMale, mFem, byC, byCall, byCprev, byS, byR, flow, n, pa,
+  return {monthly, mMale, mFem, byC, byCall, byCprev, byS, byR, flow, byCF, byCM, n, pa,
           total: sum(monthly, s.a, s.b), prev: pa >= 0 ? sum(monthly, pa, s.b - 12) : null,
           fem: sum(mFem, s.a, s.b), mal: sum(mMale, s.a, s.b)};
 }
@@ -386,6 +426,7 @@ function renderOverview(s, g) {
   const avgM = mm.map((v, k) => mc[k] ? v / mc[k] : 0);
   if (g.n >= 12) txt += " Busiest calendar month (average): <b>" + MONTHS[avgM.indexOf(Math.max(...avgM))] + "</b>.";
   $("insight").innerHTML = txt;
+  findsOverview(s, g);
 
   // trend
   const xs = D.months.map(m => m + "-01");
@@ -429,10 +470,155 @@ function renderOverview(s, g) {
 }
 const fmtFull = n => Math.round(n).toLocaleString("en-US");
 
+// ===================================================================== "What stands out" cards
+// Each card is [headline, detail]; null cards are skipped. Everything is computed from the current selection.
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const sgn = x => (x >= 0 ? "+" : "") + x.toFixed(1) + "%";
+function renderFinds(id, cards) {
+  const c = cards.filter(Boolean);
+  if (!c.length) c.push(["No data for this selection", "Widen the date range or clear a filter."]);
+  $(id).innerHTML = c.slice(0, 3).map(([h, d]) => '<div class="find"><b>' + esc(h) + "</b>" + esc(d) + "</div>").join("");
+}
+const cname = c => D.countries[c].name;
+const avgByCalendarMonth = (g, s) => {
+  const sum = new Array(12).fill(0), cnt = new Array(12).fill(0);
+  for (let k = s.a; k <= s.b; k++) { const m = +D.months[k].slice(5) - 1; sum[m] += g.monthly[k]; cnt[m] += 1; }
+  return sum.map((v, m) => cnt[m] ? v / cnt[m] : null);
+};
+
+function findsOverview(s, g) {
+  const cards = [];
+  if (g.prev) {
+    const keys = new Set([...g.byC.keys(), ...g.byCprev.keys()]);
+    const ch = [...keys].map(c => { const now = g.byC.get(c) || 0, was = g.byCprev.get(c) || 0; return {c, now, was, d:now - was}; })
+                        .sort((x, y) => y.d - x.d);
+    const up = ch[0], dn = ch[ch.length - 1];
+    if (up && up.d > 0) cards.push([cname(up.c) + " added the most visitors: +" + fmt(up.d),
+      fmtFull(up.now) + " arrivals" + (up.was ? " (" + sgn((up.now / up.was - 1) * 100) + ")" : "") + " compared with the same months a year earlier."]);
+    if (dn && dn.d < 0) cards.push([cname(dn.c) + " fell the most: −" + fmt(-dn.d),
+      fmtFull(dn.now) + " arrivals (" + sgn((dn.now / dn.was - 1) * 100) + ") compared with the same months a year earlier."]);
+    else if (ch.length > 1) cards.push(["No market shrank", "Every market in the selection sent at least as many visitors as in the same months a year earlier."]);
+  } else {
+    cards.push(["Year-on-year change not available", "Choose a start month from Jan 2021 so the selection can be compared with a year earlier."]);
+    if (g.n >= 2) {
+      const r = g.monthly.slice(s.a, s.b + 1), hi = Math.max(...r), lo = Math.min(...r);
+      cards.push(["Arrivals ranged from " + fmt(lo) + " to " + fmt(hi) + " a month",
+        "Lowest in " + label(D.months[s.a + r.indexOf(lo)]) + ", highest in " + label(D.months[s.a + r.indexOf(hi)]) + "."]);
+    }
+  }
+  // momentum: last 3 months vs the same 3 months a year earlier, against the whole selection
+  if (g.n >= 6 && s.b - 14 >= 0 && g.prev) {
+    const sum = (x, y) => g.monthly.slice(x, y + 1).reduce((p, q) => p + q, 0);
+    const now3 = sum(s.b - 2, s.b), was3 = sum(s.b - 14, s.b - 12);
+    if (was3 > 0) {
+      const r3 = (now3 / was3 - 1) * 100, rAll = (g.total / g.prev - 1) * 100;
+      const word = Math.abs(r3 - rAll) < 1 ? "Growth is holding steady" : r3 > rAll ? "Growth is speeding up" : "Growth is slowing down";
+      cards.push([word, "Last 3 months (" + label(D.months[s.b - 2]) + " – " + label(D.months[s.b]) + "): " + sgn(r3) +
+        " on a year earlier, against " + sgn(rAll) + " for the whole selection."]);
+    }
+  }
+  renderFinds("fOverview", cards);
+}
+
+function findsMarkets(s, g) {
+  const cards = [];
+  const topS = [...g.byS.entries()].sort((x, y) => y[1] - x[1]);
+  const topC = [...g.byC.entries()].sort((x, y) => y[1] - x[1]);
+  if (s.st === "All" && topS.length >= 2) {
+    const two = topS[0][1] + topS[1][1];
+    cards.push([D.states[topS[0][0]] + " and " + D.states[topS[1][0]] + " handle " + pct(two, g.total).toFixed(0) + "% of entries",
+      D.states[topS[0][0]] + " " + pct(topS[0][1], g.total).toFixed(1) + "%, " + D.states[topS[1][0]] + " " + pct(topS[1][1], g.total).toFixed(1) +
+      "%; the other " + (topS.length - 2) + " states share the rest."]);
+  } else if (topC.length) cards.push([cname(topC[0][0]) + " is the largest market via " + D.states[+s.st],
+      pct(topC[0][1], g.total).toFixed(1) + "% of entries through " + D.states[+s.st] + " in the selection."]);
+  // gateway dependence among the six largest markets
+  if (s.st === "All" && topC.length >= 2) {
+    const dep = topC.slice(0, 6).map(([c, v]) => {
+      let best = -1, bv = 0;
+      D.states.forEach((_, si) => { const f = g.flow.get(c + "|" + si) || 0; if (f > bv) { bv = f; best = si; } });
+      return {c, si:best, share:pct(bv, v)};
+    }).sort((x, y) => y.share - x.share);
+    const hi = dep[0], lo = dep[dep.length - 1];
+    cards.push([hi.share.toFixed(0) + "% of " + cname(hi.c) + " visitors enter via " + D.states[hi.si],
+      "The most gateway-dependent of the largest markets. " + cname(lo.c) + " is the most spread out (" + lo.share.toFixed(0) + "% via " + D.states[lo.si] + ")."]);
+  }
+  // gender mix by market (only markets with at least 20,000 visitors whose sex was recorded)
+  const gm = [...g.byC.keys()].map(c => { const f = g.byCF.get(c) || 0, m = g.byCM.get(c) || 0; return {c, n:f + m, f:f + m ? f / (f + m) * 100 : 0}; })
+                              .filter(d => d.n >= 20000).sort((x, y) => x.f - y.f);
+  if (gm.length >= 2) {
+    const male = gm[0], fem = gm[gm.length - 1];
+    cards.push([cname(male.c) + " visitors are " + (100 - male.f).toFixed(0) + "% male",
+      "The most male-skewed market with at least 20,000 recorded visitors; " + cname(fem.c) + " is the most female (" + fem.f.toFixed(0) + "% female)."]);
+  } else if (gm.length === 1) {
+    const d = gm[0];
+    cards.push([cname(d.c) + " visitors are " + d.f.toFixed(0) + "% female",
+      "Based on " + fmtFull(d.n) + " visitors whose sex was recorded in the selection; the 50% line on the chart below marks balance."]);
+  }
+  if (s.st !== "All" || topC.length === 1) {
+    // a single gateway or market is selected: add how the selection changed on a year earlier
+    if (g.prev) cards.push(["Entries " + (g.total >= g.prev ? "rose " : "fell ") + sgn((g.total / g.prev - 1) * 100).replace(/^[+-]/, "") + " on a year earlier",
+      fmtFull(g.total) + " in the selection against " + fmtFull(g.prev) + " in the same months a year before."]);
+  }
+  renderFinds("fMarkets", cards);
+}
+
+function findsSeason(s, g) {
+  const cards = [];
+  if (g.n >= 12) {
+    const avg = avgByCalendarMonth(g, s);
+    const ok = avg.map((v, m) => [v, m]).filter(d => d[0] !== null && d[0] > 0);
+    const hi = ok.reduce((p, q) => q[0] > p[0] ? q : p), lo = ok.reduce((p, q) => q[0] < p[0] ? q : p);
+    cards.push([MONTHS[hi[1]] + " is the busiest month, " + MONTHS[lo[1]] + " the quietest",
+      "On average " + fmt(hi[0]) + " vs " + fmt(lo[0]) + " arrivals, " + ((hi[0] / lo[0] - 1) * 100).toFixed(0) + "% more in " + MONTHS[hi[1]] + "."]);
+    const spread = MONTHS.map((_, m) => {
+      const v = []; for (let k = s.a; k <= s.b; k++) if (+D.months[k].slice(5) === m + 1) v.push(g.monthly[k]);
+      return {m, v, r:v.length >= 2 ? Math.max(...v) - Math.min(...v) : -1};
+    }).sort((x, y) => y.r - x.r)[0];
+    if (spread.r > 0) cards.push([MONTHS[spread.m] + " changes most from year to year",
+      "From " + fmt(Math.min(...spread.v)) + " to " + fmt(Math.max(...spread.v)) + " arrivals across " + spread.v.length + " years (the widest box in the box plot)."]);
+  } else cards.push(["Select at least 12 months", "Calendar months can only be compared when the selection covers a full year."]);
+  const vals = [...g.byC.values()].filter(v => v > 0).sort((x, y) => y - x);
+  if (vals.length >= 10) {
+    const med = [...vals].sort((x, y) => x - y)[Math.floor(vals.length / 2)];
+    cards.push(["The top 10 nationalities send " + pct(vals.slice(0, 10).reduce((p, q) => p + q, 0), g.total).toFixed(0) + "% of arrivals",
+      "Half of the " + vals.length + " nationalities sent fewer than " + fmt(med) + " visitors in the selection (see the histogram)."]);
+  }
+  renderFinds("fSeason", cards);
+}
+
+function findsSpending(s, S, val, has, yTot, selTot) {
+  const cards = [];
+  if (s.b > s.a) {
+    const gr = s.on.filter(pi => has(pi, s.a) && has(pi, s.b) && val(pi, s.a) > 0)
+                   .map(pi => ({pi, r:(Math.pow(val(pi, s.b) / val(pi, s.a), 1 / (s.b - s.a)) - 1) * 100})).sort((x, y) => y.r - x.r);
+    if (gr.length) { const t = gr[0];
+      cards.push([S.products[t.pi] + " grew fastest", sgn(t.r) + " a year from " + s.a + " to " + s.b + " (RM" + (val(t.pi, s.a) / 1000).toFixed(2) +
+        "bn → RM" + (val(t.pi, s.b) / 1000).toFixed(2) + "bn)."]); }
+    const sh = s.on.filter(pi => has(pi, s.a) && has(pi, s.b) && yTot(s.a) && yTot(s.b))
+                   .map(pi => ({pi, a:pct(val(pi, s.a), yTot(s.a)), b:pct(val(pi, s.b), yTot(s.b))})).sort((x, y) => Math.abs(y.b - y.a) - Math.abs(x.b - x.a));
+    if (sh.length) { const t = sh[0];
+      if (Math.abs(t.b - t.a) < 2) cards.push(["The spending mix stayed stable",
+        "No product's share moved by 2 points or more between " + s.a + " and " + s.b + " (largest: " + S.products[t.pi] + ", " + t.a.toFixed(0) + "% → " + t.b.toFixed(0) + "%)."]);
+      else cards.push(["Share of " + S.products[t.pi] + " " + (t.b >= t.a ? "rose" : "fell") + " from " + t.a.toFixed(0) + "% to " + t.b.toFixed(0) + "%",
+        "The biggest shift in the spending mix between " + s.a + " and " + s.b + "."]); }
+  } else cards.push(["Select at least two years", "Growth and changes in the mix need a start and an end year."]);
+  const yrs = S.years.filter(y => y >= s.a && y <= s.b);
+  if (yrs.length >= 2 && s.on.length) {
+    const pk = yrs.reduce((p, y) => selTot(y) > selTot(p) ? y : p, yrs[0]);
+    let d = "The highest spending year in the selected range.";
+    if (yrs.includes(2019) && yrs.includes(2021) && selTot(2019) > 0)
+      d = "In 2021, with borders still closed, spending was " + Math.abs((selTot(2021) / selTot(2019) - 1) * 100).toFixed(0) + "% below 2019.";
+    else if (pk !== s.b && selTot(pk) > 0) d = s.b + " was " + Math.abs((selTot(s.b) / selTot(pk) - 1) * 100).toFixed(0) + "% below this peak.";
+    cards.push(["Peak year: " + pk + " (RM" + (selTot(pk) / 1000).toFixed(1) + "bn)", d]);
+  }
+  renderFinds("fSpending", cards);
+}
+
 // ===================================================================== page 2
 function renderMarkets(s, g) {
   const topC = [...g.byC.entries()].sort((x, y) => y[1] - x[1]);
   const topS = [...g.byS.entries()].sort((x, y) => y[1] - x[1]);
+  findsMarkets(s, g);
   const st = topS.slice(0, 10).reverse();
   Plotly.react("pStates", [{type:"bar", orientation:"h", x:st.map(d => d[1]), y:st.map(d => D.states[d[0]]),
     customdata:st.map(d => [d[0], pct(d[1], g.total)]), marker:{color:CAT[0]}, text:st.map(d => pct(d[1], g.total).toFixed(1) + "%"),
@@ -496,6 +682,7 @@ function renderMarkets(s, g) {
 
 // ===================================================================== page 3
 function renderSeason(s, g) {
+  findsSeason(s, g);
   const years = [...new Set(D.months.slice(s.a, s.b + 1).map(m => m.slice(0, 4)))];
   const z = years.map(y => MONTHS.map((_, mi) => {
     const k = D.months.indexOf(y + "-" + String(mi + 1).padStart(2, "0"));
@@ -563,6 +750,8 @@ function renderSpending() {
   if (lastMix.length) t += " In " + s.b + " the biggest item was <b>" + S.products[lastMix[0][0]] + "</b> (" + pct(lastMix[0][1], yTot(s.b)).toFixed(0) + "%).";
   if (s.b >= 2022 && pre && y22) t += " Spending in 2022 (preliminary) was still <b class='down'>" + ((y22.total / pre.total - 1) * 100).toFixed(0) + "%</b> below 2019 even though borders reopened in April 2022.";
   $("sInsight").innerHTML = t;
+  const has = (pi, y) => S.rows.some(r => r[0] === y && r[1] === pi && r[2] !== null);
+  findsSpending(s, S, val, has, yTot, selTot);
 
   // stacked area
   const traces = s.on.map(pi => {

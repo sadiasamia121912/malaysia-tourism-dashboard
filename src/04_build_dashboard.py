@@ -10,9 +10,12 @@ Charts: 12 interactive charts (line, bar, donut, bar, sankey, bubble scatter, li
         box plot, histogram, stacked area, donut, bar + line)
 Filters: From, To, Region, Source market, Gateway state, Visitor sex (pages 1-3);
          From year, To year, Products, Unit (page 4); plus click-to-filter and drag-to-zoom.
+Also  : "What stands out" finding cards on pages 1-4 (computed from the selection) and, on the
+        About page, a data-quality summary (from data_quality_report.csv) and a requirement map.
 
 Run:  python src/04_build_dashboard.py
 """
+import html as html_lib
 import json
 from pathlib import Path
 
@@ -64,9 +67,31 @@ data = {
     "spend": {"years": sorted(sp.year.unique().tolist()), "products": order, "rows": sp_rows, "annual": annual},
 }
 
+# ------------------------------------------------------------------ data-quality section (About page), from stage (b)
+dq = pd.read_csv(PROC / "data_quality_report.csv")
+esc = lambda t: html_lib.escape(str(t))
+CHECK_ORDER = ["Missing values", "Inconsistent formats", "Duplicate records", "Incorrect values", "Invalid observations", "Outliers"]
+summary = []
+for chk in CHECK_ORDER:
+    part = dq[dq.check == chk]
+    if part.empty:
+        continue
+    files = ", ".join(sorted({d.split(" ")[0] for d in part.dataset}))
+    summary.append(f"<tr><td>{esc(chk)}</td><td>{files}</td><td class='n'>{len(part)}</td>"
+                   f"<td class='n'>{int(part.records_affected.sum()):,}</td></tr>")
+detail = "".join(f"<tr><td>{esc(r.dataset)}</td><td>{esc(r.check)}</td><td class='n'>{int(r.records_affected):,}</td>"
+                 f"<td>{esc(r.action_taken)}</td></tr>" for r in dq.itertuples())
+quality_html = (
+    "<table><tr><th>Check</th><th>Files checked</th><th>Checks</th><th>Records affected</th></tr>" + "".join(summary) + "</table>"
+    f"<details><summary>Show all {len(dq)} checks and the action taken for each</summary>"
+    "<table><tr><th>File</th><th>Check</th><th>Records affected</th><th>Action taken</th></tr>" + detail + "</table></details>"
+    "<p style='font-size:12.5px;color:var(--text2)'>Files: A arrivals by nationality, B arrivals by state of entry, "
+    "C visitor spending by product, D tourist spending by product, E Tourism Malaysia tourists and receipts.</p>")
+
 plotly_js = (Path(plotly.__file__).parent / "package_data" / "plotly.min.js").read_text(encoding="utf-8")
 template = (ROOT / "src" / "dashboard_template.html").read_text(encoding="utf-8")
-html = template.replace("/*__PLOTLY__*/", plotly_js).replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
+html = (template.replace("/*__PLOTLY__*/", plotly_js).replace("<!--__QUALITY__-->", quality_html)
+        .replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":"))))
 out = OUT / "Malaysia_Tourism_Dashboard.html"
 out.write_text(html, encoding="utf-8")
 print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB): {len(rows):,} arrival rows, {len(sp_rows)} spending rows, "
