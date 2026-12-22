@@ -656,7 +656,7 @@ for r in [
     "https://doi.org/10.25080/Majora-92bf1922-00a",
     "Munzner, T. (2014). *Visualization analysis and design*. A K Peters/CRC Press.",
     "Neumayer, E. (2010). Visa restrictions and bilateral travel. *The Professional Geographer, 62*(2), 171–181. "
-    "https://doi.org/10.1080/00330120903543714",
+    "https://doi.org/10.1080/00330121003600835",
     "Plotly Technologies Inc. (2015). *Collaborative data science*. https://plot.ly",
     "Sarikaya, A., Correll, M., Bartram, L., Tory, M., & Fisher, D. (2019). What do we talk about when we talk about "
     "dashboards? *IEEE Transactions on Visualization and Computer Graphics, 25*(1), 682–692. "
