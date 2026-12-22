@@ -838,6 +838,9 @@ $("sProducts").addEventListener("change", update);
 $("sReset").addEventListener("click", () => { setSpendDefaults(); update(); });
 
 setDefaults(); setSpendDefaults(); readHash(); showTab(TAB);
+// a link to another view (e.g. from the report) opened while the dashboard is already open only changes the
+// hash, so re-read it; writeHash() uses replaceState, which does not fire this event.
+window.addEventListener("hashchange", () => { setDefaults(); setSpendDefaults(); readHash(); showTab(TAB); });
 
 // click-to-filter (cross-filtering). Plotly adds .on() to a div only after its first plot,
 // and charts on hidden pages are drawn lazily, so handlers are bound on first render.
