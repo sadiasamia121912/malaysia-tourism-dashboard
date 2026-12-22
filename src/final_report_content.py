@@ -426,7 +426,8 @@ add(("p", "The dashboard is an analytical, multi-page dashboard (Sarikaya et al.
           "navigation system with five pages: 1 Overview, 2 Markets & Gateways, 3 Seasonality & Distribution, 4 "
           "Tourist Spending and 5 About the Data, are all contained here. The filters are sticky. Users scroll down "
           "to review the dashboard. Page 1 starts with the main indicators, and automatically written text based on "
-          "the selection made. There is a chart of the trend followed by details in two columns. The chart cards are "
+          "the selection made, followed by \"What stands out\" cards with three key findings. There is a chart of the "
+          "trend followed by details in two columns. The chart cards are "
           "framed with a question, such as \"Which source markets send the most visitors?\" and a hint for user "
           "interaction."))
 add(("fig", "dash_overview.png", "17", "Page 1 — Overview (default view: January 2024 – September 2026)", 0.9,
@@ -443,7 +444,7 @@ add(("tab", "8", "Dashboard compliance with the stage (e) requirements", [2.3, 1
           "labels on bars and donuts"],
          ["Legends where required", "required", "Legends on all multi-series charts (regions, products, receipts); "
           "single-series charts are labelled directly"],
-         ["Meaningful layout", "required", "KPIs -> insight -> trend -> detail; two-column grid; consistent colours; "
+         ["Meaningful layout", "required", "KPIs -> insight -> What stands out cards -> trend -> detail; two-column grid; consistent colours; "
           "responsive to narrow screens"],
          ["Clear navigation", "required", "5-page tab bar, sticky filter bar, Reset buttons, bookmarkable URL, About "
           "page with instructions"],
@@ -540,7 +541,7 @@ add(("p", "Table 11 examines the design principles. The majority of the principl
           "some colours in the category for colour-blind users."))
 add(("tab", "11", "Heuristic evaluation (Shneiderman, 1996; Few, 2006; Heer & Shneiderman, 2012; Bach et al., 2023)",
      [3.2, 7.0, 1.8], ["Principle", "How the dashboard meets it", "Rating"], [
-         ["Overview first", "KPI cards, insight sentence and full 2020-2026 trend on page 1", "Met"],
+         ["Overview first", "KPI cards, insight sentence, What stands out cards and full 2020-2026 trend on page 1", "Met"],
          ["Zoom and filter", "10 filters, drag-to-zoom, click-to-filter on 4 charts", "Met"],
          ["Details on demand", "Hover tooltips with exact values; CSV export", "Met"],
          ["Relate / linked views", "All charts on a page share one selection; sankey links markets to gateways", "Met"],
