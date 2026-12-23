@@ -16,7 +16,7 @@ Topic area: **Tourism – tourist arrivals and spending** (Malaysia, arrivals 20
 | Live dashboard (deployed on GitHub Pages) | https://sadiasamia121912.github.io/malaysia-tourism-dashboard/ |
 | GitHub repository (all code, data and report) | https://github.com/sadiasamia121912/malaysia-tourism-dashboard |
 | Interactive dashboard (double-click, works offline) | `dashboard/Malaysia_Tourism_Dashboard.html` |
-| **Final project report (PDF)** | `report/CCS3133_Project_Report_Final.pdf` |
+| **Final project report (PDF)** | `report/CCS3133_Project_Report_SadiaAfrinSamia_KhandakarJahanjebFaheem_MahianIbneFredous.pdf` |
 | LaTeX source of the final report | `report/latex/main.tex` (figures read from `figures/`) |
 | Raw datasets (5 public files) | `data/raw/` |
 | Cleaned data, data-quality report, EDA tables, test results | `data/processed/` |

@@ -4,7 +4,7 @@
 Outputs
   report/latex/main.tex                     LaTeX source (article class; compile with pdflatex/xelatex,
                                             figures are read from ../../figures)
-  report/CCS3133_Project_Report_Final.pdf   the same document typeset in the LaTeX layout (Computer Modern,
+  report/CCS3133_Project_Report_SadiaAfrinSamia_KhandakarJahanjebFaheem_MahianIbneFredous.pdf   the same document typeset in the LaTeX layout (Computer Modern,
                                             article-class geometry) and printed with headless Chrome.
                                             Two passes: the first finds the page of every heading, figure
                                             and table, the second fills in the contents lists.
@@ -24,7 +24,7 @@ import final_report_content as C
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "figures"
-OUT_PDF = ROOT / "report" / "CCS3133_Project_Report_Final.pdf"
+OUT_PDF = ROOT / "report" / "CCS3133_Project_Report_SadiaAfrinSamia_KhandakarJahanjebFaheem_MahianIbneFredous.pdf"
 TEX = ROOT / "report" / "latex" / "main.tex"
 BUILD = ROOT / "report" / "_build"
 FONTS = ROOT / "report" / "assets" / "fonts"
